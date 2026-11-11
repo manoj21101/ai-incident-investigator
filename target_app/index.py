@@ -1,0 +1,67 @@
+import faiss
+from pydantic import BaseModel
+
+from .chunker import Chunk, chunk_text
+from .config import RagConfig
+from .embedder import Embedder
+
+
+class RetrievalHit(BaseModel):
+    chunk_id: str
+    doc_id: str
+    score: float
+    text: str
+
+
+class VectorIndex:
+    def __init__(self, embedder: Embedder, config: RagConfig):
+        self._embedder = embedder
+        self._config = config
+        self._chunks: list[Chunk] = []
+        self._index = None
+
+    @property
+    def chunk_count(self) -> int:
+        return len(self._chunks)
+        
+    @property
+    def config(self) -> RagConfig:
+        return self._config
+
+    def build(self, docs: dict[str, str]) -> None:
+        chunks: list[Chunk] = []
+        for doc_id in sorted(docs):  # sorted => deterministic order
+            chunks.extend(
+                chunk_text(
+                    doc_id,
+                    docs[doc_id],
+                    self._config.chunk_size,
+                    self._config.chunk_overlap,
+                )
+            )
+        if not chunks:
+            raise ValueError("no chunks produced from the given documents")
+        vectors = self._embedder.embed([c.text for c in chunks])
+        index = faiss.IndexFlatIP(vectors.shape[1])
+        index.add(vectors)
+        self._chunks, self._index = chunks, index
+
+    def search(self, query: str, k: int | None = None) -> list[RetrievalHit]:
+        if self._index is None:
+            raise RuntimeError("call build() before search()")
+        k = min(k or self._config.top_k, len(self._chunks))
+        scores, ids = self._index.search(self._embedder.embed([query]), k)
+        hits = []
+        for score, i in zip(scores[0], ids[0]):
+            if i == -1:
+                continue
+            chunk = self._chunks[i]
+            hits.append(
+                RetrievalHit(
+                    chunk_id=chunk.chunk_id,
+                    doc_id=chunk.doc_id,
+                    score=float(score),
+                    text=chunk.text,
+                )
+            )
+        return hits

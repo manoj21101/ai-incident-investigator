@@ -27,3 +27,11 @@ def test_config_is_frozen():
 def test_hash_is_stable_and_sensitive():
     assert RagConfig().config_hash() == RagConfig().config_hash()
     assert RagConfig().config_hash() != RagConfig(top_k=3).config_hash()
+
+
+def test_model_copy_skips_validation_but_variant_does_not():
+    cfg = RagConfig()
+    bad = cfg.model_copy(update={"chunk_size": 32, "chunk_overlap": 64})
+    assert bad.chunk_size == 32  # invalid values slipped through
+    with pytest.raises(ValidationError):
+        cfg.variant(chunk_size=32, chunk_overlap=64)
