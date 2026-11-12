@@ -1,0 +1,28 @@
+{"id": "q001", "question": "On the legacy API version, how many calls per minute may a single key make?", "gold_doc_ids": ["rate-limits-v1"], "gold_answer": "600 requests per minute", "kind": "versioned"}
+{"id": "q002", "question": "What error code comes back when a key is throttled on the maintenance-mode API?", "gold_doc_ids": ["rate-limits-v1"], "gold_answer": "NB-4290", "kind": "versioned"}
+{"id": "q003", "question": "How long should a client wait before retrying after being throttled on the current API version?", "gold_doc_ids": ["rate-limits-v2"], "gold_answer": "20 seconds", "kind": "versioned"}
+{"id": "q004", "question": "What is the per-minute request ceiling for Enterprise customers on the current API?", "gold_doc_ids": ["rate-limits-v2"], "gold_answer": "4,000 requests per minute", "kind": "versioned"}
+{"id": "q005", "question": "Which code tells me the customer id I passed does not exist?", "gold_doc_ids": ["error-codes"], "gold_answer": "NB-4040", "kind": "single_fact"}
+{"id": "q006", "question": "What error appears when I reuse a replay-protection key but alter the request data?", "gold_doc_ids": ["error-codes"], "gold_answer": "NB-4090", "kind": "single_fact"}
+{"id": "q007", "question": "How many days after paying can a single purchase be reversed in full?", "gold_doc_ids": ["refunds-one-time"], "gold_answer": "30 days", "kind": "near_duplicate"}
+{"id": "q008", "question": "How long does the money take to reach a customer once a one-off purchase refund is approved?", "gold_doc_ids": ["refunds-one-time"], "gold_answer": "5 to 7 business days", "kind": "near_duplicate"}
+{"id": "q009", "question": "Can a customer on a yearly plan get their money back three weeks after renewing?", "gold_doc_ids": ["refunds-subscriptions"], "gold_answer": "Yes, but prorated, since it is past the 14 day window", "kind": "near_duplicate"}
+{"id": "q010", "question": "How quickly do funds arrive when a renewal is refunded?", "gold_doc_ids": ["refunds-subscriptions"], "gold_answer": "3 to 5 business days", "kind": "near_duplicate"}
+{"id": "q011", "question": "How long do I have to send evidence after a cardholder challenges a payment?", "gold_doc_ids": ["disputes"], "gold_answer": "7 days", "kind": "single_fact"}
+{"id": "q012", "question": "What fee applies to a chargeback and when do I get it back?", "gold_doc_ids": ["disputes"], "gold_answer": "$15, returned if you win", "kind": "single_fact"}
+{"id": "q013", "question": "How many times is a failed notification re-sent on the legacy event delivery system, and how far apart?", "gold_doc_ids": ["webhooks-v1"], "gold_answer": "3 times, 10 minutes apart", "kind": "versioned"}
+{"id": "q014", "question": "Which hashing algorithm signs notifications on the older event system?", "gold_doc_ids": ["webhooks-v1"], "gold_answer": "HMAC-SHA1", "kind": "versioned"}
+{"id": "q015", "question": "What is the delay before the first re-send of a failed notification in the newer event system?", "gold_doc_ids": ["webhooks-v2"], "gold_answer": "30 seconds", "kind": "versioned"}
+{"id": "q016", "question": "Which header carries the signature on current webhook deliveries?", "gold_doc_ids": ["webhooks-v2"], "gold_answer": "Nimbus-Signature-V2", "kind": "versioned"}
+{"id": "q017", "question": "What prefix do production credentials start with?", "gold_doc_ids": ["api-keys"], "gold_answer": "nb_live_", "kind": "single_fact"}
+{"id": "q018", "question": "How long does a replaced credential keep working after I rotate it?", "gold_doc_ids": ["api-keys"], "gold_answer": "24 hours", "kind": "single_fact"}
+{"id": "q019", "question": "What is the largest number of records I can get in one list response?", "gold_doc_ids": ["pagination"], "gold_answer": "100", "kind": "single_fact"}
+{"id": "q020", "question": "Which parameter do I use to get the next page of results?", "gold_doc_ids": ["pagination"], "gold_answer": "starting_after", "kind": "single_fact"}
+{"id": "q021", "question": "For how long does Nimbus remember a replay-protection key?", "gold_doc_ids": ["idempotency"], "gold_answer": "48 hours", "kind": "single_fact"}
+{"id": "q022", "question": "What is the maximum length of a replay-protection key?", "gold_doc_ids": ["idempotency"], "gold_answer": "64 characters", "kind": "single_fact"}
+{"id": "q023", "question": "Which currencies do not use minor units?", "gold_doc_ids": ["currencies"], "gold_answer": "JPY and KRW", "kind": "single_fact"}
+{"id": "q024", "question": "What is the smallest amount I can charge in US dollars?", "gold_doc_ids": ["currencies"], "gold_answer": "$0.50", "kind": "single_fact"}
+{"id": "q025", "question": "How long does the SDK wait for a response before giving up by default?", "gold_doc_ids": ["config-defaults"], "gold_answer": "45 seconds", "kind": "single_fact"}
+{"id": "q026", "question": "What is the biggest request body Nimbus accepts?", "gold_doc_ids": ["config-defaults"], "gold_answer": "1 MB", "kind": "single_fact"}
+{"id": "q027", "question": "How many days do customers have to pay an invoice by default?", "gold_doc_ids": ["invoicing"], "gold_answer": "21 days", "kind": "single_fact"}
+{"id": "q028", "question": "What penalty accrues on overdue invoices?", "gold_doc_ids": ["invoicing"], "gold_answer": "1.5% per month", "kind": "single_fact"}
