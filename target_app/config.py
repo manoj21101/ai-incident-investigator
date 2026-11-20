@@ -3,6 +3,9 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+# Fields that change what gets built into the index. top_k and llm_model do not.
+INDEX_FIELDS = ("chunk_size", "chunk_overlap", "embedding_model", "embedding_revision")
+
 
 class RagConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -24,7 +27,11 @@ class RagConfig(BaseModel):
         blob = json.dumps(self.model_dump(), sort_keys=True)
         return hashlib.sha256(blob.encode()).hexdigest()[:12]
 
+    # Hash of only the fields that affect the built index.
+    def index_hash(self) -> str:
+        blob = json.dumps({f: getattr(self, f) for f in INDEX_FIELDS}, sort_keys=True)
+        return hashlib.sha256(blob.encode()).hexdigest()[:12]
+
     # Build a changed copy that IS re-validated (unlike model_copy).
-        # Build a changed copy that IS re-validated (unlike model_copy).
     def variant(self, **changes) -> "RagConfig":
         return RagConfig(**{**self.model_dump(), **changes})

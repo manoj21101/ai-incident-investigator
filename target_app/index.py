@@ -1,6 +1,7 @@
 from collections import Counter
 
 import faiss
+import numpy as np
 from pydantic import BaseModel
 
 from .chunker import Chunk, chunk_text
@@ -17,6 +18,7 @@ class RetrievalHit(BaseModel):
 
 class IndexManifest(BaseModel):
     built_with_config_hash: str
+    built_with_index_hash: str
     embedder_name: str
     doc_ids: list[str]
     chunk_count: int
@@ -64,17 +66,23 @@ class VectorIndex:
         self._chunks, self._index = chunks, index
         self._manifest = IndexManifest(
             built_with_config_hash=self._config.config_hash(),
+            built_with_index_hash=self._config.index_hash(),
             embedder_name=getattr(self._embedder, "name", type(self._embedder).__name__),
             doc_ids=sorted({c.doc_id for c in chunks}),
             chunk_count=len(chunks),
             chunks_per_doc=dict(Counter(c.doc_id for c in chunks)),
         )
 
-    def search(self, query: str, k: int | None = None) -> list[RetrievalHit]:
+    def search_vector(self, vector: np.ndarray, k: int) -> list[RetrievalHit]:
+        """Search with an already-embedded query (lets a service choose its own embedder)."""
         if self._index is None:
             raise RuntimeError("call build() before search()")
-        k = min(k or self._config.top_k, len(self._chunks))
-        scores, ids = self._index.search(self._embedder.embed([query]), k)
+        if vector.shape[1] != self._index.d:
+            raise ValueError(
+                f"query dim {vector.shape[1]} does not match index dim {self._index.d}"
+            )
+        k = min(k, len(self._chunks))
+        scores, ids = self._index.search(vector, k)
         hits = []
         for score, i in zip(scores[0], ids[0]):
             if i == -1:
@@ -89,3 +97,7 @@ class VectorIndex:
                 )
             )
         return hits
+
+    def search(self, query: str, k: int | None = None) -> list[RetrievalHit]:
+        vector = self._embedder.embed([query])
+        return self.search_vector(vector, k or self._config.top_k)

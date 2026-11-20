@@ -1,7 +1,18 @@
+from typing import Protocol
+
 from pydantic import BaseModel
 
+from .config import RagConfig
 from .eval_schema import EvalQuestion
-from .index import VectorIndex
+from .index import RetrievalHit
+
+
+class Searchable(Protocol):
+    """Anything with a serving config and a search method (VectorIndex or RagService)."""
+
+    config: RagConfig
+
+    def search(self, query: str, k: int | None = None) -> list[RetrievalHit]: ...
 
 
 class QuestionResult(BaseModel):
@@ -10,6 +21,7 @@ class QuestionResult(BaseModel):
     retrieved_doc_ids: list[str]  # de-duplicated, in rank order
     recall: float
     reciprocal_rank: float
+    top_score: float = 0.0  # similarity of the best chunk; useful as evidence
 
 
 class RetrievalReport(BaseModel):
@@ -22,7 +34,7 @@ class RetrievalReport(BaseModel):
 
 
 def evaluate_retrieval(
-    index: VectorIndex, questions: list[EvalQuestion], k: int | None = None
+    index: Searchable, questions: list[EvalQuestion], k: int | None = None
 ) -> RetrievalReport:
     if not questions:
         raise ValueError("no questions to evaluate")
@@ -43,6 +55,7 @@ def evaluate_retrieval(
                 retrieved_doc_ids=retrieved,
                 recall=recall,
                 reciprocal_rank=rr,
+                top_score=round(hits[0].score, 6) if hits else 0.0,
             )
         )
 
