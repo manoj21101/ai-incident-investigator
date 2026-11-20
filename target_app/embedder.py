@@ -6,6 +6,8 @@ import numpy as np
 
 
 class Embedder(Protocol):
+    name: str
+
     def embed(self, texts: list[str]) -> np.ndarray: ...
 
 
@@ -13,6 +15,7 @@ class SentenceTransformerEmbedder:
     def __init__(self, model_name: str, revision: str | None = None):
         from sentence_transformers import SentenceTransformer
 
+        self.name = f"{model_name}@{revision or 'unpinned'}"
         self._model = SentenceTransformer(model_name, revision=revision)
 
     def embed(self, texts: list[str]) -> np.ndarray:
@@ -27,6 +30,7 @@ class HashingEmbedder:
 
     def __init__(self, dim: int = 256):
         self.dim = dim
+        self.name = f"hashing-{dim}"
 
     def embed(self, texts: list[str]) -> np.ndarray:
         out = np.zeros((len(texts), self.dim), dtype="float32")

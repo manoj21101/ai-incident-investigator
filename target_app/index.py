@@ -1,3 +1,5 @@
+from collections import Counter
+
 import faiss
 from pydantic import BaseModel
 
@@ -13,20 +15,35 @@ class RetrievalHit(BaseModel):
     text: str
 
 
+class IndexManifest(BaseModel):
+    built_with_config_hash: str
+    embedder_name: str
+    doc_ids: list[str]
+    chunk_count: int
+    chunks_per_doc: dict[str, int]
+
+
 class VectorIndex:
     def __init__(self, embedder: Embedder, config: RagConfig):
         self._embedder = embedder
         self._config = config
         self._chunks: list[Chunk] = []
         self._index = None
+        self._manifest: IndexManifest | None = None
 
     @property
     def chunk_count(self) -> int:
         return len(self._chunks)
-        
+
     @property
     def config(self) -> RagConfig:
         return self._config
+
+    @property
+    def manifest(self) -> IndexManifest:
+        if self._manifest is None:
+            raise RuntimeError("call build() first")
+        return self._manifest
 
     def build(self, docs: dict[str, str]) -> None:
         chunks: list[Chunk] = []
@@ -45,6 +62,13 @@ class VectorIndex:
         index = faiss.IndexFlatIP(vectors.shape[1])
         index.add(vectors)
         self._chunks, self._index = chunks, index
+        self._manifest = IndexManifest(
+            built_with_config_hash=self._config.config_hash(),
+            embedder_name=getattr(self._embedder, "name", type(self._embedder).__name__),
+            doc_ids=sorted({c.doc_id for c in chunks}),
+            chunk_count=len(chunks),
+            chunks_per_doc=dict(Counter(c.doc_id for c in chunks)),
+        )
 
     def search(self, query: str, k: int | None = None) -> list[RetrievalHit]:
         if self._index is None:
