@@ -24,8 +24,11 @@ FAULT_TYPES: tuple[FaultType, ...] = (
     "retrieval_depth",
     "missing_document",
     "embedding_mismatch",
-    "stale_index",
 )
+
+# Designed but parked: the chunk-config drift version of stale_index does not
+# degrade retrieval on this corpus (see ADR 005), so it is not generated yet.
+DEFERRED_FAULTS: tuple[FaultType, ...] = ("stale_index",)
 
 # Ground truth: is something actually broken? (controls are not)
 FAULT_IS_INCIDENT: dict[str, bool] = {
