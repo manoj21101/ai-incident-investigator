@@ -4,3 +4,6 @@ __pycache__/
 *.faiss
 runs/
 .cache/
+.DS_Store
+*.zip
+.cache/
