@@ -152,3 +152,16 @@ def test_structured_output_gives_up_but_reports_tokens_spent():
     with pytest.raises(StructuredOutputError) as exc:
         client.complete_structured(req(), Verdict, max_repairs=2)
     assert len(exc.value.records) == 3
+
+def test_budget_error_explains_the_rate_limit_that_caused_it():
+    provider = FakeProvider([RateLimitError("HTTP 429: upstream busy")] * 5)
+    client = LLMClient(provider, max_live_calls=3, max_rate_limit_retries=5, sleep=lambda s: None)
+    with pytest.raises(CallBudgetExceeded, match="upstream busy"):
+        client.complete(req())
+    assert client.live_calls == 3
+
+
+def test_structured_failure_shows_the_last_reply():
+    client = LLMClient(FakeProvider(["Sure! Here is my answer"] * 3))
+    with pytest.raises(StructuredOutputError, match="Sure! Here is my answer"):
+        client.complete_structured(req(), Verdict, max_repairs=2)

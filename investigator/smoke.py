@@ -27,7 +27,7 @@ def main() -> int:
         print(f"setup problem: {e}")
         return 2
 
-    client = LLMClient(provider, DiskCache(".cache/llm"), max_live_calls=3)
+    client = LLMClient(provider, DiskCache(".cache/llm"), max_live_calls=3, max_rate_limit_retries=0)
     request = LLMRequest(
         model=model,
         messages=[

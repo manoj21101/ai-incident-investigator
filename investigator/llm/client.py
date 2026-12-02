@@ -68,13 +68,18 @@ class LLMClient:
 
     def _call_live(self, request: LLMRequest) -> ProviderResponse:
         attempt = 0
+        last_error: RateLimitError | None = None
         while True:
             if self._max_live_calls is not None and self.live_calls >= self._max_live_calls:
-                raise CallBudgetExceeded(f"live call budget of {self._max_live_calls} reached")
+                detail = f" (last provider error: {last_error})" if last_error else ""
+                raise CallBudgetExceeded(
+                    f"live call budget of {self._max_live_calls} reached{detail}"
+                ) from last_error
             self.live_calls += 1
             try:
                 return self._provider.complete(request)
             except RateLimitError as e:
+                last_error = e
                 if attempt >= self._max_rl_retries:
                     raise
                 delay = e.retry_after if e.retry_after is not None else min(2**attempt, 30)
@@ -114,7 +119,7 @@ class LLMClient:
     ) -> tuple[T, list[CallRecord]]:
         messages = list(request.messages)
         records: list[CallRecord] = []
-        last_error = ""
+        last_error, last_reply = "", ""
         for _ in range(max_repairs + 1):
             attempt_request = request.model_copy(update={"messages": messages})
             response, record = self.complete(attempt_request, run_index, namespace)
@@ -122,7 +127,7 @@ class LLMClient:
             try:
                 return schema.model_validate(extract_json(response.text)), records
             except ValueError as e:  # JSON errors and pydantic ValidationError both land here
-                last_error = str(e)[:500]
+                last_error, last_reply = str(e)[:500], response.text[:300]
                 messages = messages + [
                     Message(role="assistant", content=response.text),
                     Message(
@@ -132,5 +137,7 @@ class LLMClient:
                     ),
                 ]
         raise StructuredOutputError(
-            f"no valid structured output after {max_repairs + 1} attempts: {last_error}", records
+            f"no valid structured output after {max_repairs + 1} attempts: {last_error} "
+            f"| last reply: {last_reply!r}",
+            records,
         )
