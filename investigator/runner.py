@@ -20,11 +20,29 @@ class BenchmarkAborted(RuntimeError):
         self.cause, self.completed, self.total = cause, completed, total
 
 
-def load_scenarios(directory: str | Path) -> list[Scenario]:
+def scenario_problems(scenarios: list[Scenario]) -> list[str]:
+    """ADR 004: a fault must cross the detectable-regression threshold, a control must not."""
+    return [
+        f"{s.scenario_id} is labelled is_incident={s.label.is_incident} "
+        f"but crosses_threshold={s.label.crosses_threshold}"
+        for s in scenarios
+        if s.label.is_incident != s.label.crosses_threshold
+    ]
+
+
+def load_scenarios(directory: str | Path, strict: bool = True) -> list[Scenario]:
     paths = sorted(Path(directory).glob("inc-*.json"))
     if not paths:
         raise ValueError(f"no scenario files (inc-*.json) found in {directory}")
     scenarios = [Scenario.model_validate_json(p.read_text(encoding="utf-8")) for p in paths]
+    if strict:
+        problems = scenario_problems(scenarios)
+        if problems:
+            raise ValueError(
+                "scenarios violate ADR 004 (a fault must cross the threshold, a control must "
+                "not), so their labels cannot be trusted: " + "; ".join(problems)
+                + ". Regenerate with: uv run python -m benchmark.generate"
+            )
     return sorted(scenarios, key=lambda s: s.scenario_id)
 
 

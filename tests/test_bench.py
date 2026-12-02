@@ -79,3 +79,15 @@ def test_setup_problems_return_exit_code_2(env, monkeypatch, capsys):
     monkeypatch.delenv("LLM_MODEL")
     assert bench.main(args(env)) == 2
     assert "LLM_PROVIDER and LLM_MODEL" in capsys.readouterr().out
+
+
+def test_cli_refuses_to_run_on_invalid_scenarios(env, monkeypatch, capsys):
+    import json, pathlib
+    monkeypatch.setattr(bench, "make_provider", lambda name, env=None: NamedFake(rule_based_llm))
+    path = next(pathlib.Path(env["scen"]).glob("inc-*.json"))
+    data = json.loads(path.read_text())
+    data["label"]["is_incident"] = not data["label"]["is_incident"]  # now contradicts the metrics
+    path.write_text(json.dumps(data))
+    assert bench.main(args(env)) == 2
+    out = capsys.readouterr().out
+    assert "setup problem" in out and "ADR 004" in out

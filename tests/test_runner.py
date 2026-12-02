@@ -129,3 +129,15 @@ def test_full_pipeline_with_l0_is_correct_and_the_second_run_is_free(tmp_path):
     assert client2.live_calls == 0 and s2.live_calls == 0 and s2.cached_calls == 10
     assert [o.verdict for o in second] == [o.verdict for o in first]
     assert s2.tokens_cached_in == s1.tokens_live_in
+
+
+def test_load_scenarios_refuses_labels_that_violate_adr_004(tmp_path):
+    good = next(s for s in SCENARIOS if s.label.fault_type == "no_fault")
+    depth = next(s for s in SCENARIOS if s.label.fault_type == "retrieval_depth")
+    bad = depth.model_copy(update={"label": depth.label.model_copy(update={"crosses_threshold": False})})
+    (tmp_path / f"{good.scenario_id}.json").write_text(good.model_dump_json())
+    (tmp_path / f"{bad.scenario_id}.json").write_text(bad.model_dump_json())
+    with pytest.raises(ValueError, match="ADR 004") as exc:
+        load_scenarios(tmp_path)
+    assert bad.scenario_id in str(exc.value) and "benchmark.generate" in str(exc.value)
+    assert len(load_scenarios(tmp_path, strict=False)) == 2
