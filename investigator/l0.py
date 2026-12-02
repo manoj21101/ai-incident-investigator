@@ -1,10 +1,9 @@
-from pydantic import BaseModel
-
 from benchmark.schemas import IncidentEvidence
 
+from .base import InvestigationResult
 from .diagnosis import ROOT_CAUSE_DEFINITIONS, Diagnosis
 from .llm.client import LLMClient, StructuredOutputError
-from .llm.types import CallRecord, LLMRequest, Message
+from .llm.types import LLMRequest, Message
 from .render import FENCE_CLOSE, FENCE_OPEN, render_evidence
 
 NAMESPACE = "l0-v1"  # bump when the prompt changes so old recordings are not reused
@@ -40,12 +39,6 @@ def build_messages(evidence: IncidentEvidence) -> list[Message]:
         Message(role="system", content=system_prompt()),
         Message(role="user", content="Investigate this incident.\n\n" + render_evidence(evidence)),
     ]
-
-
-class InvestigationResult(BaseModel):
-    diagnosis: Diagnosis | None  # None when the model never produced valid output
-    error: str | None
-    records: list[CallRecord]
 
 
 class L0Investigator:
