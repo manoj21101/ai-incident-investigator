@@ -18,6 +18,10 @@ def _f(x: float) -> str:
     return f"{x:.3f}"
 
 
+def _opt(value, fmt) -> str:
+    return fmt(value) if value is not None else "(not provided)"
+
+
 def _config_line(cfg: dict) -> str:
     keys = ("chunk_size", "chunk_overlap", "top_k", "embedding_model")
     return " ".join(f"{k}={_clean(cfg.get(k))}" for k in keys)
@@ -45,12 +49,12 @@ def render_evidence(ev: IncidentEvidence) -> str:
 
     lines = [
         FENCE_OPEN,
-        f"serving_config: {_config_line(ev.serving_config)}",
-        f"serving_index_hash: {_clean(ev.serving_index_hash)}",
-        f"query_embedder: {_clean(ev.query_embedder_name)}",
-        f"index: {_manifest_line(ev.index_manifest)}",
-        f"baseline_config: {_config_line(ev.baseline_config)}",
-        f"baseline_index: {_manifest_line(ev.baseline_manifest)}",
+        f"serving_config: {_opt(ev.serving_config, _config_line)}",
+        f"serving_index_hash: {_opt(ev.serving_index_hash, _clean)}",
+        f"query_embedder: {_opt(ev.query_embedder_name, _clean)}",
+        f"index: {_opt(ev.index_manifest, _manifest_line)}",
+        f"baseline_config: {_opt(ev.baseline_config, _config_line)}",
+        f"baseline_index: {_opt(ev.baseline_manifest, _manifest_line)}",
         f"metrics (k={o.k}): baseline recall={_f(b.recall_at_k)} mrr={_f(b.mrr)} "
         f"mean_top_score={_f(b.mean_top_score)} | observed recall={_f(o.recall_at_k)} "
         f"mrr={_f(o.mrr)} mean_top_score={_f(o.mean_top_score)} | "

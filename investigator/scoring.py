@@ -26,6 +26,7 @@ class RunOutcome(BaseModel):
     scenario_id: str
     fault_type: str
     truth: str
+    evidence_level: str = "full"
     run_index: int
     verdict: str | None  # None when the model never produced valid output
     top3: list[str]
@@ -72,7 +73,7 @@ def score_run(scenario: Scenario, result: InvestigationResult, run_index: int) -
     cached = [r for r in result.records if r.cached]
     return RunOutcome(
         scenario_id=scenario.scenario_id, fault_type=scenario.label.fault_type, truth=truth,
-        run_index=run_index, verdict=verdict, top3=top3, status=status, false_kind=false_kind,
+        evidence_level=scenario.evidence_level, run_index=run_index, verdict=verdict, top3=top3, status=status, false_kind=false_kind,
         in_top3=truth in top3, live_calls=len(live), cached_calls=len(cached),
         tokens_live_in=sum(r.input_tokens for r in live),
         tokens_live_out=sum(r.output_tokens for r in live),
@@ -88,6 +89,7 @@ def score_run(scenario: Scenario, result: InvestigationResult, run_index: int) -
 class ScenarioSummary(BaseModel):
     scenario_id: str
     fault_type: str
+    evidence_level: str = "full"
     truth: str
     runs: int
     correct: int
@@ -116,6 +118,8 @@ class Summary(BaseModel):
     scenarios_sometimes_correct: int
     scenarios_never_correct: int
     mean_agreement: float
+    level_runs: dict[str, int] = {}
+    level_correct: dict[str, int] = {}
     live_calls: int
     cached_calls: int
     tokens_live_in: int
@@ -149,7 +153,8 @@ def summarize(outcomes: list[RunOutcome]) -> Summary:
         verdicts = [r.verdict or "format_failure" for r in runs]
         modal = Counter(verdicts).most_common(1)[0][1]
         per_scenario.append(ScenarioSummary(
-            scenario_id=sid, fault_type=runs[0].fault_type, truth=runs[0].truth, runs=len(runs),
+            scenario_id=sid, fault_type=runs[0].fault_type, evidence_level=runs[0].evidence_level,
+            truth=runs[0].truth, runs=len(runs),
             correct=sum(r.status == "correct" for r in runs), verdicts=verdicts,
             agreement=round(modal / len(runs), 6)))
 
@@ -174,6 +179,9 @@ def summarize(outcomes: list[RunOutcome]) -> Summary:
         scenarios_sometimes_correct=sum(0 < s.correct < s.runs for s in per_scenario),
         scenarios_never_correct=sum(s.correct == 0 for s in per_scenario),
         mean_agreement=round(sum(s.agreement for s in per_scenario) / len(per_scenario), 6),
+        level_runs=dict(sorted(Counter(o.evidence_level for o in outcomes).items())),
+        level_correct=dict(sorted(Counter(o.evidence_level for o in outcomes
+                                          if o.status == "correct").items())),
         live_calls=sum(o.live_calls for o in outcomes),
         cached_calls=sum(o.cached_calls for o in outcomes),
         tokens_live_in=sum(o.tokens_live_in for o in outcomes),
@@ -193,10 +201,10 @@ def format_report(report: BenchmarkReport) -> str:
         f"benchmark: {m.investigator} | {m.provider}/{m.model} | prompt {m.namespace} | "
         f"{s.n_scenarios} scenarios x {s.repeats} repeats = {s.n_runs} runs",
         "",
-        f"{'scenario':<14} {'fault_type':<19} {'truth':<19} {'correct':>7}  verdicts per repeat",
+        f"{'scenario':<14} {'fault_type':<19} {'level':<13} {'truth':<19} {'correct':>7}  verdicts per repeat",
     ]
     for sc in s.by_scenario:
-        lines.append(f"{sc.scenario_id:<14} {sc.fault_type:<19} {sc.truth:<19} "
+        lines.append(f"{sc.scenario_id:<14} {sc.fault_type:<19} {sc.evidence_level:<13} {sc.truth:<19} "
                      f"{sc.correct}/{sc.runs:>5}  {', '.join(sc.verdicts)}")
     lines += [
         "",
@@ -206,6 +214,8 @@ def format_report(report: BenchmarkReport) -> str:
         f"top-3 recall: {s.top3_hits}/{s.n_runs}",
         f"incidents: {s.incident_correct}/{s.incident_runs} correct | "
         f"controls: {s.control_correct}/{s.control_runs} correct",
+        "by evidence level: " + " | ".join(
+            f"{lvl} {s.level_correct.get(lvl, 0)}/{n}" for lvl, n in s.level_runs.items()),
         "accuracy by repeat: " + ", ".join(f"{a:.2f}" for a in s.accuracy_by_repeat),
         f"scenarios always/sometimes/never correct: {s.scenarios_always_correct}/"
         f"{s.scenarios_sometimes_correct}/{s.scenarios_never_correct} | "

@@ -42,10 +42,12 @@ def run(tmp_path, out_name="scen"):
 def test_generate_writes_one_valid_scenario_per_fault(tmp_path, capsys):
     code, out = run(tmp_path)
     files = sorted(out.glob("inc-*.json"))
-    assert len(files) == len(FAULT_TYPES)
+    assert len(files) == len(FAULT_TYPES) * 2  # two evidence levels by default
     scenarios = [Scenario.model_validate_json(f.read_text()) for f in files]
     assert {s.label.fault_type for s in scenarios} == set(FAULT_TYPES)
     assert all(f.stem == s.scenario_id for f, s in zip(files, scenarios))
+    assert {s.evidence_level for s in scenarios} == {"full", "metrics_only"}
+    assert len({s.scenario_id for s in scenarios}) == len(scenarios)
     assert code in (0, 1)
     assert "baseline" in capsys.readouterr().out
 
@@ -57,3 +59,12 @@ def test_generate_is_deterministic_and_replaces_old_files(tmp_path):
     run(tmp_path)
     assert not (out / "inc-stale.json").exists()
     assert {f.name: f.read_text() for f in out.glob("inc-*.json")} == first
+
+
+def test_generate_can_limit_the_evidence_levels(tmp_path):
+    corpus, eval_path = write_tiny_dataset(tmp_path)
+    out = tmp_path / "only_full"
+    main(["--corpus", str(corpus), "--eval", str(eval_path), "--out", str(out),
+          "--fake-embedder", "--levels", "full"])
+    scenarios = [Scenario.model_validate_json(f.read_text()) for f in out.glob("inc-*.json")]
+    assert len(scenarios) == len(FAULT_TYPES) and {s.evidence_level for s in scenarios} == {"full"}

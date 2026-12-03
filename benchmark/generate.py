@@ -8,6 +8,7 @@ from target_app.data import load_corpus, load_eval, validate_eval
 from target_app.embedder import HashingEmbedder, SentenceTransformerEmbedder
 
 from .faults import FAULT_TYPES, build_scenario, make_world
+from .schemas import EVIDENCE_LEVELS
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -16,6 +17,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--eval", default="data/eval/questions.jsonl")
     parser.add_argument("--out", default="benchmark/scenarios")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--levels", nargs="+", choices=EVIDENCE_LEVELS, default=list(EVIDENCE_LEVELS),
+                        help="evidence levels to generate (default: all)")
     parser.add_argument(
         "--fake-embedder",
         action="store_true",
@@ -44,22 +47,24 @@ def main(argv: list[str] | None = None) -> int:
     base = world.baseline_report
     print(f"baseline {cfg.config_hash()}: recall={base.recall_at_k:.3f} mrr={base.mrr:.3f} "
           f"({len(docs)} docs, {len(questions)} questions)\n")
-    print(f"{'id':<13} {'fault':<19} {'recall':>6} {'mrr':>6} {'d_recall':>8} {'d_mrr':>7} "
+    print(f"{'id':<13} {'fault':<19} {'level':<13} {'recall':>6} {'mrr':>6} {'d_recall':>8} {'d_mrr':>7} "
           f"{'crosses':>8} {'expected':>9}  status")
 
-    problems = 0
+    problems, written = 0, 0
     for fault in FAULT_TYPES:
-        s = build_scenario(fault, world, seed=args.seed)
-        (out / f"{s.scenario_id}.json").write_text(s.model_dump_json(indent=2))
-        ev, label = s.evidence, s.label
-        ok = label.crosses_threshold == label.is_incident
-        problems += not ok
-        print(f"{s.scenario_id:<13} {fault:<19} {ev.observed_metrics.recall_at_k:>6.3f} "
-              f"{ev.observed_metrics.mrr:>6.3f} {ev.delta_recall:>+8.3f} {ev.delta_mrr:>+7.3f} "
-              f"{str(label.crosses_threshold):>8} {str(label.is_incident):>9}  "
-              f"{'ok' if ok else 'CHECK'}")
+        for level in args.levels:
+            s = build_scenario(fault, world, seed=args.seed, level=level)
+            (out / f"{s.scenario_id}.json").write_text(s.model_dump_json(indent=2))
+            written += 1
+            ev, label = s.evidence, s.label
+            ok = label.crosses_threshold == label.is_incident
+            problems += not ok
+            print(f"{s.scenario_id:<13} {fault:<19} {level:<13} {ev.observed_metrics.recall_at_k:>6.3f} "
+                  f"{ev.observed_metrics.mrr:>6.3f} {ev.delta_recall:>+8.3f} {ev.delta_mrr:>+7.3f} "
+                  f"{str(label.crosses_threshold):>8} {str(label.is_incident):>9}  "
+                  f"{'ok' if ok else 'CHECK'}")
 
-    print(f"\nwrote {len(FAULT_TYPES)} scenarios to {out}/")
+    print(f"\nwrote {written} scenarios to {out}/")
     if problems:
         print(f"{problems} scenario(s) violate ADR 004: a fault must cross the threshold, "
               "a control must not. Redesign the scenario; do not move the threshold.")

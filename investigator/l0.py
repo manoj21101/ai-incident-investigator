@@ -9,7 +9,7 @@ from .render import FENCE_CLOSE, FENCE_OPEN, render_evidence
 NAMESPACE = "l0-v1"  # bump when the prompt changes so old recordings are not reused
 
 
-def system_prompt() -> str:
+def system_prompt(withheld: bool = False) -> str:
     labels = "\n".join(f"  - {k}: {v}" for k, v in ROOT_CAUSE_DEFINITIONS.items())
     return "\n".join([
         "You investigate regressions in a retrieval-augmented generation (RAG) service. "
@@ -23,6 +23,8 @@ def system_prompt() -> str:
         "- Choose a root cause from this closed list:",
         labels,
         "- Use only the evidence. If it is insufficient to choose, answer inconclusive.",
+        *(["- Some fields are shown as (not provided). Do not guess their values; "
+           "reason only from what is shown."] if withheld else []),
         "- Cite evidence by the field names shown in it (for example serving_config, index, "
         "baseline_index, query_embedder, metrics, worst questions).",
         "",
@@ -36,7 +38,7 @@ def system_prompt() -> str:
 
 def build_messages(evidence: IncidentEvidence) -> list[Message]:
     return [
-        Message(role="system", content=system_prompt()),
+        Message(role="system", content=system_prompt(bool(evidence.withheld_fields()))),
         Message(role="user", content="Investigate this incident.\n\n" + render_evidence(evidence)),
     ]
 

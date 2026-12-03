@@ -123,3 +123,18 @@ def test_report_text_has_the_key_lines_and_the_caution():
     for o in outcomes:
         assert o.scenario_id in text
     assert BenchmarkReport.model_validate_json(report.model_dump_json()) == report
+
+
+def test_summary_and_report_break_accuracy_down_by_evidence_level():
+    full = build_scenario("retrieval_depth", WORLD)
+    hidden = build_scenario("retrieval_depth", WORLD, level="metrics_only")
+    outcomes = [score_run(full, result(diag("retrieval_depth")), 0),
+                score_run(hidden, result(diag("no_incident")), 0)]
+    assert [o.evidence_level for o in outcomes] == ["full", "metrics_only"]
+    s = summarize(outcomes)
+    assert s.level_runs == {"full": 1, "metrics_only": 1}
+    assert s.level_correct == {"full": 1}
+    meta = RunMeta(investigator="l0", provider="p", model="m", namespace="n", repeats=1,
+                   scenario_ids=[o.scenario_id for o in outcomes])
+    text = format_report(BenchmarkReport(meta=meta, summary=s, outcomes=outcomes))
+    assert "by evidence level: full 1/1 | metrics_only 0/1" in text

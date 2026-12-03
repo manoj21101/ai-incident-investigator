@@ -17,6 +17,23 @@ FaultType = Literal[
 # ADR 004: a run is a detectable regression if recall or MRR drops by this much.
 REGRESSION_THRESHOLD = 0.10
 
+# What an investigator is allowed to see. Withheld fields are removed from the data
+# itself (set to None), not merely hidden by the prompt, so no tool can read them later.
+EvidenceLevel = Literal["full", "metrics_only"]
+EVIDENCE_LEVELS: tuple[str, ...] = ("full", "metrics_only")
+WITHHELD_BY_LEVEL: dict[str, tuple[str, ...]] = {
+    "full": (),
+    "metrics_only": (
+        "serving_config",
+        "serving_config_hash",
+        "serving_index_hash",
+        "query_embedder_name",
+        "index_manifest",
+        "baseline_config",
+        "baseline_manifest",
+    ),
+}
+
 
 class MetricSummary(BaseModel):
     k: int
@@ -35,20 +52,39 @@ def is_detectable_regression(
 
 
 class IncidentEvidence(BaseModel):
-    """Everything the investigator is allowed to see. No ground truth in here."""
+    """Everything the investigator is allowed to see. No ground truth in here.
+    Fields that a level withholds are None."""
 
-    serving_config: dict
-    serving_config_hash: str
-    serving_index_hash: str
-    query_embedder_name: str
-    index_manifest: IndexManifest
-    baseline_config: dict
-    baseline_manifest: IndexManifest
+    serving_config: dict | None = None
+    serving_config_hash: str | None = None
+    serving_index_hash: str | None = None
+    query_embedder_name: str | None = None
+    index_manifest: IndexManifest | None = None
+    baseline_config: dict | None = None
+    baseline_manifest: IndexManifest | None = None
     baseline_metrics: MetricSummary
     observed_metrics: MetricSummary
     delta_recall: float
     delta_mrr: float
     question_results: list[QuestionResult]
+
+    def withheld_fields(self) -> list[str]:
+        return [name for name in WITHHELD_BY_LEVEL["metrics_only"] if getattr(self, name) is None]
+
+
+def redact(evidence: IncidentEvidence, level: str) -> IncidentEvidence:
+    """Return the evidence an investigator may see at this level."""
+    if level not in WITHHELD_BY_LEVEL:
+        raise ValueError(f"unknown evidence level: {level}")
+    withheld = WITHHELD_BY_LEVEL[level]
+    if not withheld:
+        return evidence
+    update: dict = {name: None for name in withheld}
+    # the observed k would reveal a lowered serving top_k, so report it as the baseline's k
+    update["observed_metrics"] = evidence.observed_metrics.model_copy(
+        update={"k": evidence.baseline_metrics.k}
+    )
+    return evidence.model_copy(update=update)
 
 
 class ScenarioLabel(BaseModel):
@@ -65,7 +101,8 @@ class ScenarioLabel(BaseModel):
 class Scenario(BaseModel):
     scenario_id: str  # opaque on purpose: must not leak the fault type
     label: ScenarioLabel
-    evidence: IncidentEvidence
+    evidence: IncidentEvidence  # already redacted to evidence_level
+    evidence_level: EvidenceLevel = "full"
 
     def investigator_view(self) -> IncidentEvidence:
         return self.evidence
