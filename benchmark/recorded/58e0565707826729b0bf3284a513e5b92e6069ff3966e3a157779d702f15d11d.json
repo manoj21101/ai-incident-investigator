@@ -1,0 +1,27 @@
+{
+  "key": "58e0565707826729b0bf3284a513e5b92e6069ff3966e3a157779d702f15d11d",
+  "provider": "gemini",
+  "run_index": 0,
+  "namespace": "smoke",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reply with a single JSON object and nothing else."
+      },
+      {
+        "role": "user",
+        "content": "Reply with {\"status\": \"ok\", \"answer\": N} where N is 7 times 6."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 1024
+  },
+  "response": {
+    "text": "{\"status\": \"ok\", \"answer\": 42}",
+    "input_tokens": 34,
+    "output_tokens": 13
+  },
+  "latency_s": 2.0084277389978524
+}
