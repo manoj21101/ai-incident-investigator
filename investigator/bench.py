@@ -23,7 +23,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--max-live-calls", type=int, default=20,
                         help="hard cap on provider requests, including failed attempts")
-    parser.add_argument("--pause", type=float, default=4.0,
+    parser.add_argument("--split", choices=["dev", "test", "all"], default="dev",
+                        help="dev is for tuning; use test sparingly, and never tune on it")
+    parser.add_argument("--pause", type=float, default=5.0,
                         help="seconds to wait after each live run (per-minute limits)")
     parser.add_argument("--mode", choices=[m.value for m in CacheMode], default="read_write")
     parser.add_argument("--cache", default=".cache/llm")
@@ -43,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
         env[var] = "replay-only"  # replay never calls the provider, so no key is needed
     try:
         provider = make_provider(provider_name, env)
-        scenarios = load_scenarios(args.scenarios)
+        scenarios = load_scenarios(args.scenarios, split=None if args.split == "all" else args.split)
     except (ValueError, FileNotFoundError) as e:
         print(f"setup problem: {e}")
         return 2
@@ -51,6 +53,9 @@ def main(argv: list[str] | None = None) -> int:
     client = LLMClient(provider, DiskCache(args.cache), mode=mode, max_live_calls=args.max_live_calls)
     investigator = L0Investigator(client, model, max_tokens=args.max_tokens)
     total = len(scenarios) * args.repeats
+    if args.split != "dev":
+        print(f"NOTE: running the {args.split} split. Do not tune prompts on it, or it stops "
+              "being an honest held-out measurement.\n")
     print(f"{investigator.name} on {len(scenarios)} scenarios x {args.repeats} repeats = {total} runs | "
           f"{provider_name}/{model} | mode {mode.value} | live-call budget {args.max_live_calls} | "
           f"pause {args.pause}s\n")
@@ -70,12 +75,12 @@ def main(argv: list[str] | None = None) -> int:
         return 3
 
     meta = RunMeta(investigator=investigator.name, provider=provider_name, model=model,
-                   namespace=NAMESPACE, repeats=args.repeats,
+                   namespace=NAMESPACE, repeats=args.repeats, split=args.split,
                    scenario_ids=[s.scenario_id for s in scenarios],
                    created_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     report = BenchmarkReport(meta=meta, summary=summarize(outcomes), outcomes=outcomes)
     slug = re.sub(r"[^A-Za-z0-9._-]+", "-", model)
-    out = Path(args.out) if args.out else Path("runs") / f"{investigator.name}-{slug}-{NAMESPACE}-r{args.repeats}.json"
+    out = Path(args.out) if args.out else Path("runs") / f"{investigator.name}-{slug}-{NAMESPACE}-{args.split}-r{args.repeats}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(report.model_dump_json(indent=2), encoding="utf-8")
     print("\n" + format_report(report))

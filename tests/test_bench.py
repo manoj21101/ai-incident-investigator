@@ -91,3 +91,25 @@ def test_cli_refuses_to_run_on_invalid_scenarios(env, monkeypatch, capsys):
     assert bench.main(args(env)) == 2
     out = capsys.readouterr().out
     assert "setup problem" in out and "ADR 004" in out
+
+
+def test_dev_is_the_default_split_and_test_must_be_requested(env, monkeypatch, capsys):
+    import json, pathlib
+    monkeypatch.setattr(bench, "make_provider", lambda name, env=None: NamedFake(rule_based_llm))
+    path = sorted(pathlib.Path(env["scen"]).glob("inc-*.json"))[0]
+    data = json.loads(path.read_text())
+    data["split"] = "test"
+    path.write_text(json.dumps(data))
+
+    assert bench.main(args(env)) == 0
+    dev = BenchmarkReport.model_validate_json(open(env["out"]).read())
+    assert dev.meta.split == "dev" and dev.summary.n_scenarios == 4
+    assert "NOTE: running" not in capsys.readouterr().out
+
+    assert bench.main(args(env, "--split", "test")) == 0
+    test = BenchmarkReport.model_validate_json(open(env["out"]).read())
+    assert test.meta.split == "test" and test.summary.n_scenarios == 1
+    assert "NOTE: running the test split" in capsys.readouterr().out
+
+    assert bench.main(args(env, "--split", "all")) == 0
+    assert BenchmarkReport.model_validate_json(open(env["out"]).read()).summary.n_scenarios == 5

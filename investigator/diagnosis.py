@@ -24,7 +24,7 @@ ROOT_CAUSE_DEFINITIONS: dict[str, str] = {
 
 def truth_label(fault_type: str) -> str:
     """Map a benchmark fault type to the label an investigator should output."""
-    if fault_type in ("no_fault", "red_herring"):
+    if fault_type in ("no_fault", "red_herring", "harmless_change"):
         return "no_incident"
     if fault_type in ROOT_CAUSES:
         return fault_type

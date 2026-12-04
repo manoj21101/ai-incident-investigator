@@ -28,4 +28,5 @@ QUESTIONS += [
 
 
 def tiny_world() -> World:
-    return make_world(DOCS, QUESTIONS, HashingEmbedder(), HashingEmbedder(salt="other"))
+    return make_world(DOCS, QUESTIONS, HashingEmbedder(), HashingEmbedder(salt="other"),
+                      make_wrong=lambda salt: HashingEmbedder(salt=salt))

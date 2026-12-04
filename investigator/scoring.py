@@ -19,6 +19,7 @@ class RunMeta(BaseModel):
     namespace: str
     repeats: int
     scenario_ids: list[str]
+    split: str = "all"
     created_at: str | None = None
 
 
@@ -27,9 +28,11 @@ class RunOutcome(BaseModel):
     fault_type: str
     truth: str
     evidence_level: str = "full"
+    confounder: str | None = None
     run_index: int
     verdict: str | None  # None when the model never produced valid output
     top3: list[str]
+    rationale: str | None = None  # the model's own explanation, kept for error analysis
     status: Status
     false_kind: FalseKind | None
     in_top3: bool
@@ -73,7 +76,9 @@ def score_run(scenario: Scenario, result: InvestigationResult, run_index: int) -
     cached = [r for r in result.records if r.cached]
     return RunOutcome(
         scenario_id=scenario.scenario_id, fault_type=scenario.label.fault_type, truth=truth,
-        evidence_level=scenario.evidence_level, run_index=run_index, verdict=verdict, top3=top3, status=status, false_kind=false_kind,
+        evidence_level=scenario.evidence_level, confounder=scenario.label.confounder,
+        run_index=run_index, verdict=verdict, top3=top3,
+        rationale=d.summary[:300] if d else None, status=status, false_kind=false_kind,
         in_top3=truth in top3, live_calls=len(live), cached_calls=len(cached),
         tokens_live_in=sum(r.input_tokens for r in live),
         tokens_live_out=sum(r.output_tokens for r in live),
@@ -113,13 +118,17 @@ class Summary(BaseModel):
     incident_correct: int
     control_runs: int
     control_correct: int
+    confounded_runs: int = 0
+    confounded_correct: int = 0
+    fault_runs: dict[str, int] = {}
+    fault_correct: dict[str, int] = {}
+    level_runs: dict[str, int] = {}
+    level_correct: dict[str, int] = {}
     accuracy_by_repeat: list[float]
     scenarios_always_correct: int
     scenarios_sometimes_correct: int
     scenarios_never_correct: int
     mean_agreement: float
-    level_runs: dict[str, int] = {}
-    level_correct: dict[str, int] = {}
     live_calls: int
     cached_calls: int
     tokens_live_in: int
@@ -166,6 +175,8 @@ def summarize(outcomes: list[RunOutcome]) -> Summary:
 
     incident = [o for o in outcomes if o.truth != "no_incident"]
     control = [o for o in outcomes if o.truth == "no_incident"]
+    confounded = [o for o in incident if o.confounder]
+    correct_only = [o for o in outcomes if o.status == "correct"]
     return Summary(
         n_runs=len(outcomes), n_scenarios=len(grouped), repeats=repeats,
         correct=status["correct"], abstained=status["abstained"],
@@ -174,14 +185,17 @@ def summarize(outcomes: list[RunOutcome]) -> Summary:
         misattributed=kinds["misattributed"], top3_hits=sum(o.in_top3 for o in outcomes),
         incident_runs=len(incident), incident_correct=sum(o.status == "correct" for o in incident),
         control_runs=len(control), control_correct=sum(o.status == "correct" for o in control),
+        confounded_runs=len(confounded),
+        confounded_correct=sum(o.status == "correct" for o in confounded),
+        fault_runs=dict(sorted(Counter(o.fault_type for o in outcomes).items())),
+        fault_correct=dict(sorted(Counter(o.fault_type for o in correct_only).items())),
+        level_runs=dict(sorted(Counter(o.evidence_level for o in outcomes).items())),
+        level_correct=dict(sorted(Counter(o.evidence_level for o in correct_only).items())),
         accuracy_by_repeat=by_repeat,
         scenarios_always_correct=sum(s.correct == s.runs for s in per_scenario),
         scenarios_sometimes_correct=sum(0 < s.correct < s.runs for s in per_scenario),
         scenarios_never_correct=sum(s.correct == 0 for s in per_scenario),
         mean_agreement=round(sum(s.agreement for s in per_scenario) / len(per_scenario), 6),
-        level_runs=dict(sorted(Counter(o.evidence_level for o in outcomes).items())),
-        level_correct=dict(sorted(Counter(o.evidence_level for o in outcomes
-                                          if o.status == "correct").items())),
         live_calls=sum(o.live_calls for o in outcomes),
         cached_calls=sum(o.cached_calls for o in outcomes),
         tokens_live_in=sum(o.tokens_live_in for o in outcomes),
@@ -194,18 +208,28 @@ def summarize(outcomes: list[RunOutcome]) -> Summary:
         by_scenario=per_scenario)
 
 
+MAX_TABLE_ROWS = 12
+MAX_MISSES_SHOWN = 12
+
+
 def format_report(report: BenchmarkReport) -> str:
     m, s = report.meta, report.summary
     pct = lambda a, b: f"{100 * a / b:.1f}%" if b else "n/a"
     lines = [
         f"benchmark: {m.investigator} | {m.provider}/{m.model} | prompt {m.namespace} | "
-        f"{s.n_scenarios} scenarios x {s.repeats} repeats = {s.n_runs} runs",
+        f"split {m.split} | {s.n_scenarios} scenarios x {s.repeats} repeats = {s.n_runs} runs",
         "",
-        f"{'scenario':<14} {'fault_type':<19} {'level':<13} {'truth':<19} {'correct':>7}  verdicts per repeat",
     ]
-    for sc in s.by_scenario:
-        lines.append(f"{sc.scenario_id:<14} {sc.fault_type:<19} {sc.evidence_level:<13} {sc.truth:<19} "
-                     f"{sc.correct}/{sc.runs:>5}  {', '.join(sc.verdicts)}")
+    rows = s.by_scenario
+    if len(rows) > MAX_TABLE_ROWS:
+        rows = [r for r in rows if r.correct < r.runs]
+        lines.append(f"scenarios with at least one miss ({len(rows)} of {s.n_scenarios}):")
+    lines.append(f"{'scenario':<14} {'fault_type':<19} {'level':<13} {'truth':<19} {'correct':>7}  verdicts per repeat")
+    for sc in rows:
+        lines.append(f"{sc.scenario_id:<14} {sc.fault_type:<19} {sc.evidence_level:<13} "
+                     f"{sc.truth:<19} {sc.correct}/{sc.runs:>5}  {', '.join(sc.verdicts)}")
+    plain_incidents = s.incident_runs - s.confounded_runs
+    plain_incident_correct = s.incident_correct - s.confounded_correct
     lines += [
         "",
         f"correct {s.correct}/{s.n_runs} ({pct(s.correct, s.n_runs)}) | abstained {s.abstained} | "
@@ -214,8 +238,12 @@ def format_report(report: BenchmarkReport) -> str:
         f"top-3 recall: {s.top3_hits}/{s.n_runs}",
         f"incidents: {s.incident_correct}/{s.incident_runs} correct | "
         f"controls: {s.control_correct}/{s.control_runs} correct",
+        f"plain faults: {plain_incident_correct}/{plain_incidents} | "
+        f"confounded faults: {s.confounded_correct}/{s.confounded_runs}",
         "by evidence level: " + " | ".join(
             f"{lvl} {s.level_correct.get(lvl, 0)}/{n}" for lvl, n in s.level_runs.items()),
+        "by fault type: " + " | ".join(
+            f"{f} {s.fault_correct.get(f, 0)}/{n}" for f, n in s.fault_runs.items()),
         "accuracy by repeat: " + ", ".join(f"{a:.2f}" for a in s.accuracy_by_repeat),
         f"scenarios always/sometimes/never correct: {s.scenarios_always_correct}/"
         f"{s.scenarios_sometimes_correct}/{s.scenarios_never_correct} | "
@@ -225,8 +253,20 @@ def format_report(report: BenchmarkReport) -> str:
         f"{s.tokens_cached_in}/{s.tokens_cached_out}",
         f"cost: live ${s.cost_live_usd:.6f}, list-price equivalent ${s.cost_list_usd:.6f} | "
         f"live latency total {s.latency_live_s:.1f}s",
+    ]
+    misses = [o for o in report.outcomes if o.status != "correct"]
+    if misses:
+        lines += ["", f"misses ({min(len(misses), MAX_MISSES_SHOWN)} of {len(misses)} shown):"]
+        for o in misses[:MAX_MISSES_SHOWN]:
+            variant = o.fault_type + (f"+{o.confounder}" if o.confounder else "")
+            lines.append(f"- {o.scenario_id} {variant}/{o.evidence_level} repeat {o.run_index}: said "
+                         f"{o.verdict or 'FORMAT FAILURE'} (truth {o.truth}), top3={o.top3}")
+            if o.rationale:
+                lines.append(f"    why: {o.rationale}")
+    lines += [
         "",
-        f"Caution: only {s.n_scenarios} distinct scenarios. Repeats measure model noise, not new "
-        "evidence, so treat a difference of one scenario as unresolved. Latency counts live calls only.",
+        f"Caution: only {s.n_scenarios} distinct scenarios, and the two evidence levels of one "
+        "incident are not independent. Repeats measure model noise, not new evidence, so treat a "
+        "difference of one scenario as unresolved. Latency counts live calls only.",
     ]
     return "\n".join(lines)

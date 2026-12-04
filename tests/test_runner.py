@@ -141,3 +141,17 @@ def test_load_scenarios_refuses_labels_that_violate_adr_004(tmp_path):
         load_scenarios(tmp_path)
     assert bad.scenario_id in str(exc.value) and "benchmark.generate" in str(exc.value)
     assert len(load_scenarios(tmp_path, strict=False)) == 2
+
+
+def test_load_scenarios_filters_by_split(tmp_path):
+    for i, sc in enumerate(SCENARIOS):
+        marked = sc.model_copy(update={"split": "test" if i == 0 else "dev"})
+        (tmp_path / f"{sc.scenario_id}.json").write_text(marked.model_dump_json())
+    assert len(load_scenarios(tmp_path)) == len(SCENARIOS)
+    assert [s.split for s in load_scenarios(tmp_path, split="test")] == ["test"]
+    assert len(load_scenarios(tmp_path, split="dev")) == len(SCENARIOS) - 1
+    only_dev = tmp_path / "only_dev"
+    only_dev.mkdir()
+    (only_dev / f"{SCENARIOS[1].scenario_id}.json").write_text(SCENARIOS[1].model_dump_json())
+    with pytest.raises(ValueError, match="no scenarios in split 'test'"):
+        load_scenarios(only_dev, split="test")

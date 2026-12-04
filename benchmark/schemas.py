@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from target_app.evaluate import QuestionResult
 from target_app.index import IndexManifest
@@ -8,6 +8,7 @@ from target_app.index import IndexManifest
 FaultType = Literal[
     "no_fault",
     "red_herring",
+    "harmless_change",
     "retrieval_depth",
     "missing_document",
     "embedding_mismatch",
@@ -33,6 +34,8 @@ WITHHELD_BY_LEVEL: dict[str, tuple[str, ...]] = {
         "baseline_manifest",
     ),
 }
+
+Split = Literal["dev", "test"]
 
 
 class MetricSummary(BaseModel):
@@ -96,6 +99,8 @@ class ScenarioLabel(BaseModel):
     root_cause: str
     fix_hint: str
     seed: int
+    params: dict = Field(default_factory=dict)
+    confounder: str | None = None  # a harmless change stacked on top of the real fault
 
 
 class Scenario(BaseModel):
@@ -103,6 +108,7 @@ class Scenario(BaseModel):
     label: ScenarioLabel
     evidence: IncidentEvidence  # already redacted to evidence_level
     evidence_level: EvidenceLevel = "full"
+    split: Split = "dev"  # both levels of one incident always share a split
 
     def investigator_view(self) -> IncidentEvidence:
         return self.evidence

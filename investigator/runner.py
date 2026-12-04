@@ -30,7 +30,8 @@ def scenario_problems(scenarios: list[Scenario]) -> list[str]:
     ]
 
 
-def load_scenarios(directory: str | Path, strict: bool = True) -> list[Scenario]:
+def load_scenarios(directory: str | Path, strict: bool = True,
+                   split: str | None = None) -> list[Scenario]:
     paths = sorted(Path(directory).glob("inc-*.json"))
     if not paths:
         raise ValueError(f"no scenario files (inc-*.json) found in {directory}")
@@ -43,6 +44,10 @@ def load_scenarios(directory: str | Path, strict: bool = True) -> list[Scenario]
                 "not), so their labels cannot be trusted: " + "; ".join(problems)
                 + ". Regenerate with: uv run python -m benchmark.generate"
             )
+    if split is not None:
+        scenarios = [s for s in scenarios if s.split == split]
+        if not scenarios:
+            raise ValueError(f"no scenarios in split '{split}' under {directory}")
     return sorted(scenarios, key=lambda s: s.scenario_id)
 
 

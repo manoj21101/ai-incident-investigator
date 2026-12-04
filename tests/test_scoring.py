@@ -138,3 +138,44 @@ def test_summary_and_report_break_accuracy_down_by_evidence_level():
                    scenario_ids=[o.scenario_id for o in outcomes])
     text = format_report(BenchmarkReport(meta=meta, summary=s, outcomes=outcomes))
     assert "by evidence level: full 1/1 | metrics_only 0/1" in text
+
+
+def test_outcomes_keep_the_rationale_and_confounder_and_summaries_break_them_down():
+    plain = build_scenario("retrieval_depth", WORLD)
+    confounded = build_scenario("retrieval_depth", WORLD, confounder="chunk128")
+    d = diag("retrieval_depth")
+    wrong = diag("missing_document")
+    outcomes = [score_run(plain, result(d), 0), score_run(confounded, result(wrong), 0)]
+    assert outcomes[0].rationale == "x" and outcomes[1].confounder == "chunk128"
+    s = summarize(outcomes)
+    assert (s.confounded_runs, s.confounded_correct) == (1, 0)
+    assert s.fault_runs == {"retrieval_depth": 2} and s.fault_correct == {"retrieval_depth": 1}
+    meta = RunMeta(investigator="l0", provider="p", model="m", namespace="n", repeats=1, split="dev",
+                   scenario_ids=[o.scenario_id for o in outcomes])
+    text = format_report(BenchmarkReport(meta=meta, summary=s, outcomes=outcomes))
+    assert "split dev" in text and "plain faults: 1/1 | confounded faults: 0/1" in text
+    assert "by fault type: retrieval_depth 1/2" in text
+    assert "retrieval_depth+chunk128/full repeat 0: said missing_document (truth retrieval_depth)" in text
+    assert "why: x" in text
+
+
+def test_a_long_report_lists_only_the_scenarios_with_misses():
+    faults = ["no_fault", "red_herring", "retrieval_depth", "missing_document", "embedding_mismatch"]
+    outcomes = []
+    for i, level in enumerate(["full", "metrics_only"]):
+        for fault in faults:
+            sc = build_scenario(fault, WORLD, level=level)
+            truth = "no_incident" if fault in ("no_fault", "red_herring") else fault
+            wrong = fault == "missing_document" and level == "metrics_only"
+            outcomes.append(score_run(sc, result(diag("retrieval_depth" if wrong else truth)), 0))
+    padding = [outcomes[0].model_copy(update={"scenario_id": f"inc-pad{j:05d}"}) for j in range(5)]
+    outcomes += padding  # push the scenario count above the table limit
+    s = summarize(outcomes)
+    assert s.n_scenarios > 12
+    meta = RunMeta(investigator="l0", provider="p", model="m", namespace="n", repeats=1,
+                   scenario_ids=[o.scenario_id for o in outcomes])
+    text = format_report(BenchmarkReport(meta=meta, summary=s, outcomes=outcomes))
+    assert "scenarios with at least one miss (1 of 15)" in text
+    table = text.split("\n\n")[1]  # the block between the title line and the summary lines
+    missed = next(o for o in outcomes if o.status != "correct")
+    assert missed.scenario_id in table and "inc-pad" not in table
