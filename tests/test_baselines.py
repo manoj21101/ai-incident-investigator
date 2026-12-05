@@ -69,7 +69,7 @@ def test_run_baselines_scores_the_given_scenarios_with_no_calls():
     fit = [scen("missing_document"), scen("missing_document", seed=1), scen("no_fault")]
     target = [scen("no_fault"), scen("missing_document"), scen("retrieval_depth")]
     out = run_baselines(target, fit_on=fit)
-    assert set(out) == {"majority", "threshold_rule"}
+    assert set(out) == {"majority", "threshold_rule", "rules_only"}
     maj, thr = out["majority"].summary, out["threshold_rule"].summary
     assert maj.n_runs == thr.n_runs == 3 and maj.live_calls == thr.live_calls == 0
     assert maj.correct == 1                   # only the missing_document scenario

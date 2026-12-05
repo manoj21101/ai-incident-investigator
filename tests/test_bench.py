@@ -44,7 +44,7 @@ def test_full_run_writes_a_valid_report_then_replay_needs_no_key_or_provider(env
     report = BenchmarkReport.model_validate_json(open(env["out"]).read())
     assert report.meta.model == "test/model:free" and report.meta.created_at
     assert report.summary.live_calls == 10
-    assert set(report.baselines) == {"majority", "threshold_rule"}
+    assert set(report.baselines) == {"majority", "threshold_rule", "rules_only"}
     assert report.baselines["majority"].summary.live_calls == 0
 
     monkeypatch.setattr(bench, "make_provider", real_make_provider)  # real factory, no API key set
