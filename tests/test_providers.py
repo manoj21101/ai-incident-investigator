@@ -136,3 +136,26 @@ def test_load_env_parses_without_overriding_existing(tmp_path, monkeypatch):
     monkeypatch.delenv("LLM_PROVIDER")
     monkeypatch.delenv("LLM_MODEL")
     load_env(tmp_path / "missing.env")  # a missing file is fine
+
+
+@pytest.mark.parametrize("exc", [TimeoutError("read timed out"), ConnectionResetError("reset"),
+                                 __import__("http.client").client.RemoteDisconnected("closed"),
+                                 __import__("ssl").SSLError("UNEXPECTED_EOF")])
+def test_network_failures_while_reading_become_provider_errors(monkeypatch, exc):
+    import urllib.request
+
+    from investigator.llm import providers
+
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            raise exc
+
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: Resp())
+    with pytest.raises(providers.ProviderError, match="network error"):
+        providers.post_json("https://example.invalid", {}, {})

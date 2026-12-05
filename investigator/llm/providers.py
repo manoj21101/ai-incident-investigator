@@ -1,3 +1,4 @@
+import http.client
 import json
 import os
 import urllib.error
@@ -35,6 +36,12 @@ def post_json(url: str, headers: dict, payload: dict, timeout: float = 60.0) -> 
         raise ProviderError(f"HTTP {e.code}: {body}") from None
     except urllib.error.URLError as e:
         raise ProviderError(f"network error: {e.reason}") from None
+    except (TimeoutError, ConnectionError, http.client.HTTPException, OSError) as e:
+        # errors raised while reading the body (timeouts, resets, TLS EOF) used to escape and
+        # crash the run instead of aborting it cleanly; they are infrastructure, not answers
+        raise ProviderError(f"network error: {type(e).__name__}: {e}") from None
+    except json.JSONDecodeError as e:
+        raise ProviderError(f"provider returned invalid JSON: {e}") from None
 
 
 def _estimate_tokens(text: str) -> int:

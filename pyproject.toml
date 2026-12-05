@@ -31,6 +31,12 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.4",
 ]
+# the meeting demo UI: uv sync --group demo, then uv run streamlit run app/demo.py
+# pyarrow < 18 because pyarrow 18+ needs NumPy 2 and this stack is pinned to numpy<2
+demo = [
+    "streamlit==1.40.2",
+    "pyarrow<18",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

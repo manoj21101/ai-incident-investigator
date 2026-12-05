@@ -1,0 +1,7 @@
+# Demo UI settings (read by `uv run streamlit run app/demo.py` from the project root)
+[server]
+address = "localhost"   # only this laptop can open the demo
+headless = true
+
+[browser]
+gatherUsageStats = false
