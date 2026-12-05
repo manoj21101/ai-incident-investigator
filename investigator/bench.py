@@ -6,6 +6,8 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+from benchmark import freeze
+
 from .baselines import run_baselines
 from .l0 import NAMESPACE, L0Investigator
 from .llm.cache import CacheMode, DiskCache
@@ -32,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cache", default=".cache/llm")
     parser.add_argument("--max-tokens", type=int, default=1024)
     parser.add_argument("--out", default=None)
+    parser.add_argument("--prereg", default=str(freeze.PREREG_PATH),
+                        help="pre-registration file holding the frozen test-split hash")
     args = parser.parse_args(argv)
 
     load_env()
@@ -50,6 +54,16 @@ def main(argv: list[str] | None = None) -> int:
     except (ValueError, FileNotFoundError) as e:
         print(f"setup problem: {e}")
         return 2
+
+    provenance: dict = {}
+    if args.split != "dev":
+        # the test split is measured once, on tagged code, on exactly the pre-registered scenarios
+        problems, provenance = freeze.frozen_run_problems(args.scenarios, args.prereg)
+        if problems:
+            print(f"REFUSED: --split {args.split} includes the frozen test split.")
+            for p in problems:
+                print(f"  - {p}")
+            return 2
 
     client = LLMClient(provider, DiskCache(args.cache), mode=mode, max_live_calls=args.max_live_calls)
     investigator = L0Investigator(client, model, max_tokens=args.max_tokens)
@@ -78,7 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     meta = RunMeta(investigator=investigator.name, provider=provider_name, model=model,
                    namespace=NAMESPACE, repeats=args.repeats, split=args.split,
                    scenario_ids=[s.scenario_id for s in scenarios],
-                   created_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+                   created_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                   **provenance)
     # baselines are fitted on dev labels only, even when this run is on test
     try:
         dev = load_scenarios(args.scenarios, split="dev")

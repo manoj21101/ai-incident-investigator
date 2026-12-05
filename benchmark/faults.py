@@ -1,5 +1,7 @@
 import hashlib
 import random
+
+import numpy as np
 from dataclasses import dataclass
 from typing import Callable
 
@@ -30,6 +32,10 @@ FAULT_TYPES: tuple[FaultType, ...] = (
     "embedding_mismatch",
 )
 
+# Families that appear only in the test split, to check that investigators (and the L1
+# features designed after looking at dev) generalise to mechanisms nobody tuned on.
+TEST_ONLY_FAULTS: tuple[FaultType, ...] = ("embedding_drift", "stale_corpus")
+
 # Designed but parked: the chunk-config drift version of stale_index does not
 # degrade retrieval on this corpus (see ADR 005), so it is not generated yet.
 DEFERRED_FAULTS: tuple[FaultType, ...] = ("stale_index",)
@@ -43,6 +49,8 @@ FAULT_IS_INCIDENT: dict[str, bool] = {
     "missing_document": True,
     "embedding_mismatch": True,
     "stale_index": True,
+    "embedding_drift": True,
+    "stale_corpus": True,
 }
 
 # Harmless configuration changes stacked on top of a real fault. The investigator sees the
@@ -50,7 +58,33 @@ FAULT_IS_INCIDENT: dict[str, bool] = {
 CONFOUNDERS: dict[str, dict] = {
     "chunk128": {"chunk_size": 128},
     "chunk256": {"chunk_size": 256},
+    "chunk1024": {"chunk_size": 1024},
+    "overlap0": {"chunk_overlap": 0},
 }
+
+
+class DriftedEmbedder:
+    """The same model at a different revision, simulated as a blend of the healthy vectors and
+    an unrelated space. weight 0 is the healthy model; weight 1 is a fully unrelated one.
+    Its name looks like a revision pin, as it would in a real deployment."""
+
+    def __init__(self, healthy: Embedder, other: Embedder, weight: float, tag: str):
+        self._healthy, self._other, self._w = healthy, other, float(weight)
+        base = healthy.name.split("@")[0]
+        rev = hashlib.sha256(f"{tag}:{weight}".encode()).hexdigest()[:10]
+        self.name = f"{base}@{rev}"
+
+    def embed(self, texts: list[str]) -> np.ndarray:
+        v = (1 - self._w) * self._healthy.embed(texts) + self._w * self._other.embed(texts)
+        norms = np.linalg.norm(v, axis=1, keepdims=True)
+        norms[norms == 0] = 1.0
+        return (v / norms).astype("float32")
+
+
+def older_draft(text: str) -> str:
+    """An earlier version of a document: only its first paragraph (usually the heading)."""
+    paragraphs = [p for p in text.split("\n\n") if p.strip()]
+    return paragraphs[0] if paragraphs else text
 
 
 @dataclass(frozen=True)
@@ -165,6 +199,26 @@ def inject(
             build_service(docs, base, base, healthy, query_embedder),
             f"Queries are embedded with '{query_embedder.name}' but the index was built with "
             f"'{healthy.name}'." + note, f"Embed queries with '{healthy.name}'.")
+
+    if fault_type == "embedding_drift":
+        if world.make_wrong is None:
+            raise ValueError("this world cannot build alternative wrong embedders")
+        salt, weight = str(params.get("salt", "d")), float(params.get("weight", 0.8))
+        query_embedder = DriftedEmbedder(healthy, world.make_wrong(salt), weight, salt)
+        return Injection(
+            build_service(docs, base, base, healthy, query_embedder),
+            f"Queries are embedded with a different revision '{query_embedder.name}' of the "
+            f"model the index was built with ('{healthy.name}')." + note,
+            f"Pin the query embedder to '{healthy.name}'.")
+
+    if fault_type == "stale_corpus":
+        n = int(params.get("n_stale", 5))
+        stale = sorted(random.Random(seed).sample(sorted(docs), n))
+        old = {k: (older_draft(v) if k in stale else v) for k, v in docs.items()}
+        return Injection(
+            build_service(old, base, base, healthy, healthy),
+            f"The index was built from an older corpus snapshot in which {stale} were early "
+            "drafts." + note, "Re-ingest the current corpus and rebuild the index.")
 
     if fault_type == "stale_index":
         stale = base.variant(chunk_size=64, chunk_overlap=0)

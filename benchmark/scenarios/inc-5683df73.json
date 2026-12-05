@@ -1,0 +1,544 @@
+{
+  "scenario_id": "inc-5683df73",
+  "label": {
+    "fault_type": "embedding_drift",
+    "is_incident": true,
+    "crosses_threshold": true,
+    "root_cause": "Queries are embedded with a different revision 'sentence-transformers/all-MiniLM-L6-v2@953c98c336' of the model the index was built with ('sentence-transformers/all-MiniLM-L6-v2@unpinned').",
+    "fix_hint": "Pin the query embedder to 'sentence-transformers/all-MiniLM-L6-v2@unpinned'.",
+    "seed": 0,
+    "params": {
+      "salt": "h",
+      "weight": 0.8
+    },
+    "confounder": null
+  },
+  "evidence": {
+    "serving_config": {
+      "chunk_size": 512,
+      "chunk_overlap": 64,
+      "top_k": 5,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_revision": null,
+      "llm_model": "TBD"
+    },
+    "serving_config_hash": "380c31249366",
+    "serving_index_hash": "6d81683d4e1a",
+    "query_embedder_name": "sentence-transformers/all-MiniLM-L6-v2@953c98c336",
+    "index_manifest": {
+      "built_with_config_hash": "380c31249366",
+      "built_with_index_hash": "6d81683d4e1a",
+      "embedder_name": "sentence-transformers/all-MiniLM-L6-v2@unpinned",
+      "doc_ids": [
+        "api-keys",
+        "config-defaults",
+        "currencies",
+        "disputes",
+        "error-codes",
+        "idempotency",
+        "invoicing",
+        "pagination",
+        "rate-limits-v1",
+        "rate-limits-v2",
+        "refunds-one-time",
+        "refunds-subscriptions",
+        "webhooks-v1",
+        "webhooks-v2"
+      ],
+      "chunk_count": 27,
+      "chunks_per_doc": {
+        "api-keys": 2,
+        "config-defaults": 2,
+        "currencies": 2,
+        "disputes": 2,
+        "error-codes": 2,
+        "idempotency": 2,
+        "invoicing": 1,
+        "pagination": 2,
+        "rate-limits-v1": 2,
+        "rate-limits-v2": 2,
+        "refunds-one-time": 2,
+        "refunds-subscriptions": 2,
+        "webhooks-v1": 2,
+        "webhooks-v2": 2
+      }
+    },
+    "baseline_config": {
+      "chunk_size": 512,
+      "chunk_overlap": 64,
+      "top_k": 5,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_revision": null,
+      "llm_model": "TBD"
+    },
+    "baseline_manifest": {
+      "built_with_config_hash": "380c31249366",
+      "built_with_index_hash": "6d81683d4e1a",
+      "embedder_name": "sentence-transformers/all-MiniLM-L6-v2@unpinned",
+      "doc_ids": [
+        "api-keys",
+        "config-defaults",
+        "currencies",
+        "disputes",
+        "error-codes",
+        "idempotency",
+        "invoicing",
+        "pagination",
+        "rate-limits-v1",
+        "rate-limits-v2",
+        "refunds-one-time",
+        "refunds-subscriptions",
+        "webhooks-v1",
+        "webhooks-v2"
+      ],
+      "chunk_count": 27,
+      "chunks_per_doc": {
+        "api-keys": 2,
+        "config-defaults": 2,
+        "currencies": 2,
+        "disputes": 2,
+        "error-codes": 2,
+        "idempotency": 2,
+        "invoicing": 1,
+        "pagination": 2,
+        "rate-limits-v1": 2,
+        "rate-limits-v2": 2,
+        "refunds-one-time": 2,
+        "refunds-subscriptions": 2,
+        "webhooks-v1": 2,
+        "webhooks-v2": 2
+      }
+    },
+    "baseline_metrics": {
+      "k": 5,
+      "recall_at_k": 1.0,
+      "mrr": 0.770833,
+      "mean_top_score": 0.510717
+    },
+    "observed_metrics": {
+      "k": 5,
+      "recall_at_k": 0.857143,
+      "mrr": 0.654762,
+      "mean_top_score": 0.153704
+    },
+    "delta_recall": -0.142857,
+    "delta_mrr": -0.116071,
+    "question_results": [
+      {
+        "question_id": "q001",
+        "gold_doc_ids": [
+          "rate-limits-v1"
+        ],
+        "retrieved_doc_ids": [
+          "rate-limits-v1",
+          "webhooks-v1",
+          "rate-limits-v2"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.11206
+      },
+      {
+        "question_id": "q002",
+        "gold_doc_ids": [
+          "rate-limits-v1"
+        ],
+        "retrieved_doc_ids": [
+          "error-codes",
+          "rate-limits-v1",
+          "rate-limits-v2"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "top_score": 0.141181
+      },
+      {
+        "question_id": "q003",
+        "gold_doc_ids": [
+          "rate-limits-v2"
+        ],
+        "retrieved_doc_ids": [
+          "rate-limits-v2",
+          "idempotency",
+          "rate-limits-v1"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.132334
+      },
+      {
+        "question_id": "q004",
+        "gold_doc_ids": [
+          "rate-limits-v2"
+        ],
+        "retrieved_doc_ids": [
+          "rate-limits-v1",
+          "rate-limits-v2",
+          "config-defaults"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "top_score": 0.184813
+      },
+      {
+        "question_id": "q005",
+        "gold_doc_ids": [
+          "error-codes"
+        ],
+        "retrieved_doc_ids": [
+          "config-defaults",
+          "api-keys",
+          "disputes",
+          "idempotency",
+          "refunds-one-time"
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "top_score": 0.14704
+      },
+      {
+        "question_id": "q006",
+        "gold_doc_ids": [
+          "error-codes"
+        ],
+        "retrieved_doc_ids": [
+          "idempotency",
+          "rate-limits-v2",
+          "rate-limits-v1"
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "top_score": 0.203621
+      },
+      {
+        "question_id": "q007",
+        "gold_doc_ids": [
+          "refunds-one-time"
+        ],
+        "retrieved_doc_ids": [
+          "refunds-one-time",
+          "refunds-subscriptions",
+          "currencies"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.135116
+      },
+      {
+        "question_id": "q008",
+        "gold_doc_ids": [
+          "refunds-one-time"
+        ],
+        "retrieved_doc_ids": [
+          "refunds-one-time",
+          "disputes",
+          "idempotency"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.142286
+      },
+      {
+        "question_id": "q009",
+        "gold_doc_ids": [
+          "refunds-subscriptions"
+        ],
+        "retrieved_doc_ids": [
+          "refunds-one-time",
+          "refunds-subscriptions",
+          "currencies"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "top_score": 0.181304
+      },
+      {
+        "question_id": "q010",
+        "gold_doc_ids": [
+          "refunds-subscriptions"
+        ],
+        "retrieved_doc_ids": [
+          "refunds-subscriptions",
+          "refunds-one-time",
+          "webhooks-v1"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.144549
+      },
+      {
+        "question_id": "q011",
+        "gold_doc_ids": [
+          "disputes"
+        ],
+        "retrieved_doc_ids": [
+          "disputes",
+          "rate-limits-v2",
+          "refunds-one-time",
+          "rate-limits-v1"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.160589
+      },
+      {
+        "question_id": "q012",
+        "gold_doc_ids": [
+          "disputes"
+        ],
+        "retrieved_doc_ids": [
+          "refunds-one-time",
+          "refunds-subscriptions",
+          "disputes",
+          "webhooks-v1"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "top_score": 0.157771
+      },
+      {
+        "question_id": "q013",
+        "gold_doc_ids": [
+          "webhooks-v1"
+        ],
+        "retrieved_doc_ids": [
+          "webhooks-v1",
+          "webhooks-v2",
+          "error-codes"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.180175
+      },
+      {
+        "question_id": "q014",
+        "gold_doc_ids": [
+          "webhooks-v1"
+        ],
+        "retrieved_doc_ids": [
+          "rate-limits-v2",
+          "config-defaults",
+          "webhooks-v1",
+          "disputes"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "top_score": 0.097188
+      },
+      {
+        "question_id": "q015",
+        "gold_doc_ids": [
+          "webhooks-v2"
+        ],
+        "retrieved_doc_ids": [
+          "config-defaults",
+          "pagination",
+          "rate-limits-v2",
+          "idempotency"
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "top_score": 0.12086
+      },
+      {
+        "question_id": "q016",
+        "gold_doc_ids": [
+          "webhooks-v2"
+        ],
+        "retrieved_doc_ids": [
+          "rate-limits-v2",
+          "rate-limits-v1",
+          "webhooks-v2",
+          "idempotency"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "top_score": 0.154333
+      },
+      {
+        "question_id": "q017",
+        "gold_doc_ids": [
+          "api-keys"
+        ],
+        "retrieved_doc_ids": [
+          "api-keys",
+          "rate-limits-v2",
+          "rate-limits-v1",
+          "error-codes"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.145163
+      },
+      {
+        "question_id": "q018",
+        "gold_doc_ids": [
+          "api-keys"
+        ],
+        "retrieved_doc_ids": [
+          "api-keys",
+          "rate-limits-v1",
+          "rate-limits-v2",
+          "idempotency"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.130032
+      },
+      {
+        "question_id": "q019",
+        "gold_doc_ids": [
+          "pagination"
+        ],
+        "retrieved_doc_ids": [
+          "idempotency",
+          "config-defaults",
+          "disputes",
+          "pagination",
+          "rate-limits-v2"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.25,
+        "top_score": 0.152471
+      },
+      {
+        "question_id": "q020",
+        "gold_doc_ids": [
+          "pagination"
+        ],
+        "retrieved_doc_ids": [
+          "pagination",
+          "idempotency",
+          "rate-limits-v2",
+          "config-defaults"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.146133
+      },
+      {
+        "question_id": "q021",
+        "gold_doc_ids": [
+          "idempotency"
+        ],
+        "retrieved_doc_ids": [
+          "idempotency",
+          "api-keys",
+          "disputes"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.217675
+      },
+      {
+        "question_id": "q022",
+        "gold_doc_ids": [
+          "idempotency"
+        ],
+        "retrieved_doc_ids": [
+          "rate-limits-v2",
+          "api-keys",
+          "idempotency",
+          "config-defaults"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "top_score": 0.195037
+      },
+      {
+        "question_id": "q023",
+        "gold_doc_ids": [
+          "currencies"
+        ],
+        "retrieved_doc_ids": [
+          "currencies",
+          "webhooks-v2",
+          "webhooks-v1",
+          "disputes"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.14325
+      },
+      {
+        "question_id": "q024",
+        "gold_doc_ids": [
+          "currencies"
+        ],
+        "retrieved_doc_ids": [
+          "currencies",
+          "webhooks-v2",
+          "pagination",
+          "rate-limits-v1",
+          "disputes"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.108463
+      },
+      {
+        "question_id": "q025",
+        "gold_doc_ids": [
+          "config-defaults"
+        ],
+        "retrieved_doc_ids": [
+          "api-keys",
+          "idempotency",
+          "webhooks-v1"
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "top_score": 0.145855
+      },
+      {
+        "question_id": "q026",
+        "gold_doc_ids": [
+          "config-defaults"
+        ],
+        "retrieved_doc_ids": [
+          "webhooks-v2",
+          "rate-limits-v2",
+          "error-codes",
+          "config-defaults",
+          "rate-limits-v1"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.25,
+        "top_score": 0.186252
+      },
+      {
+        "question_id": "q027",
+        "gold_doc_ids": [
+          "invoicing"
+        ],
+        "retrieved_doc_ids": [
+          "invoicing",
+          "refunds-one-time",
+          "currencies",
+          "disputes",
+          "api-keys"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.148561
+      },
+      {
+        "question_id": "q028",
+        "gold_doc_ids": [
+          "invoicing"
+        ],
+        "retrieved_doc_ids": [
+          "invoicing",
+          "error-codes",
+          "webhooks-v2",
+          "currencies"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "top_score": 0.189598
+      }
+    ]
+  },
+  "evidence_level": "full",
+  "split": "test"
+}

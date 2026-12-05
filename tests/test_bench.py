@@ -109,6 +109,8 @@ def test_dev_is_the_default_split_and_test_must_be_requested(env, monkeypatch, c
     assert dev.meta.split == "dev" and dev.summary.n_scenarios == 4
     assert "NOTE: running" not in capsys.readouterr().out
 
+    # the freeze guard has its own tests (test_freeze.py); here it is satisfied
+    monkeypatch.setattr(bench.freeze, "frozen_run_problems", lambda *a, **k: ([], {}))
     assert bench.main(args(env, "--split", "test")) == 0
     test = BenchmarkReport.model_validate_json(open(env["out"]).read())
     assert test.meta.split == "test" and test.summary.n_scenarios == 1

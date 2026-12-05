@@ -13,6 +13,9 @@ FaultType = Literal[
     "missing_document",
     "embedding_mismatch",
     "stale_index",
+    # test-only families (never in dev): new mechanisms behind existing root-cause labels
+    "embedding_drift",
+    "stale_corpus",
 ]
 
 # ADR 004: a run is a detectable regression if recall or MRR drops by this much.

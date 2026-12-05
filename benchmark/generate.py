@@ -8,7 +8,7 @@ from target_app.data import load_corpus, load_eval, validate_eval
 from target_app.embedder import HashingEmbedder, SentenceTransformerEmbedder
 
 from .faults import build_scenarios, make_world
-from .grid import all_recipes, assign_splits, base_recipes
+from .grid import all_recipes, base_recipes, split_map
 from .schemas import EVIDENCE_LEVELS
 
 
@@ -46,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     world = make_world(docs, questions, healthy, wrong, cfg, make_wrong)
 
     everything = all_recipes()
-    splits = assign_splits(everything)  # always over the full list, so subsets cannot change it
+    splits = split_map()  # fixed per recipe, so subsets and later additions cannot change it
     recipes = base_recipes() if args.grid == "base" else everything
 
     out = Path(args.out)

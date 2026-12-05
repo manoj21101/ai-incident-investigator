@@ -21,6 +21,10 @@ class RunMeta(BaseModel):
     scenario_ids: list[str]
     split: str = "all"
     created_at: str | None = None
+    # provenance, recorded for frozen (test) runs
+    git_commit: str | None = None
+    git_tag: str | None = None
+    test_scenarios_sha256: str | None = None
 
 
 class RunOutcome(BaseModel):

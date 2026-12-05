@@ -22,10 +22,20 @@ ROOT_CAUSE_DEFINITIONS: dict[str, str] = {
 }
 
 
+# Test-only fault families use a mechanism never seen in dev, but their cause is one the
+# closed label list already defines, so the prompt (and every recording) stays unchanged.
+UNSEEN_FAMILY_TRUTH: dict[str, str] = {
+    "embedding_drift": "embedding_mismatch",  # query encoder is a different revision, not an unrelated model
+    "stale_corpus": "stale_index",            # index built from an older version of some documents
+}
+
+
 def truth_label(fault_type: str) -> str:
     """Map a benchmark fault type to the label an investigator should output."""
     if fault_type in ("no_fault", "red_herring", "harmless_change"):
         return "no_incident"
+    if fault_type in UNSEEN_FAMILY_TRUTH:
+        return UNSEEN_FAMILY_TRUTH[fault_type]
     if fault_type in ROOT_CAUSES:
         return fault_type
     raise ValueError(f"unknown fault type: {fault_type}")
