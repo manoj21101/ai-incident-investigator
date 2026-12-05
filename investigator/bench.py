@@ -3,7 +3,7 @@ from target_app import runtime  # noqa: F401  (must come before anything that im
 import argparse
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 
 from benchmark import freeze
@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     meta = RunMeta(investigator=investigator.name, provider=provider_name, model=model,
                    namespace=investigator.namespace, repeats=args.repeats, split=args.split,
                    scenario_ids=[s.scenario_id for s in scenarios],
-                   created_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                   created_at=datetime.now(UTC).isoformat(timespec="seconds"),
                    **provenance)
     # baselines are fitted on dev labels only, even when this run is on test
     try:

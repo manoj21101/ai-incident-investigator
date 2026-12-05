@@ -1,6 +1,6 @@
 import time
 from pathlib import Path
-from typing import Callable
+from collections.abc import Callable
 
 from benchmark.schemas import Scenario
 

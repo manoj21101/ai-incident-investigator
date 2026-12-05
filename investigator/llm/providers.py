@@ -3,9 +3,10 @@ import json
 import os
 import urllib.error
 import urllib.request
-from typing import Callable
+from collections.abc import Callable
 
 from .types import LLMRequest, ProviderError, ProviderResponse, RateLimitError
+import contextlib
 
 PostFn = Callable[[str, dict, dict], dict]
 
@@ -28,10 +29,8 @@ def post_json(url: str, headers: dict, payload: dict, timeout: float = 60.0) -> 
             retry_after = None
             raw = e.headers.get("Retry-After") if e.headers else None
             if raw:
-                try:
+                with contextlib.suppress(ValueError):
                     retry_after = float(raw)
-                except ValueError:
-                    pass
             raise RateLimitError(f"HTTP 429: {body}", retry_after=retry_after) from None
         raise ProviderError(f"HTTP {e.code}: {body}") from None
     except urllib.error.URLError as e:

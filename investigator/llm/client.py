@@ -1,7 +1,8 @@
 import json
 import re
 import time
-from typing import Callable, TypeVar
+from typing import TypeVar
+from collections.abc import Callable
 
 from pydantic import BaseModel
 

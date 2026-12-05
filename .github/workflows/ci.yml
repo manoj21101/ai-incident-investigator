@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # replay mode never calls the provider, so CI needs no API key
+      LLM_PROVIDER: gemini
+      LLM_MODEL: gemini-3.5-flash-lite
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install (locked; CPU-only torch on Linux)
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Tests
+        run: uv run pytest -q
+
+      - name: Frozen test set still matches the pre-registration
+        run: uv run python -m benchmark.freeze
+
+      - name: Replay the dev benchmark from recorded responses (no key, no calls)
+        run: |
+          for v in l0-v1 l0-v2 l0-v2-l1; do
+            uv run python -m investigator.bench --investigator "$v" --repeats 1 \
+              --mode replay --cache benchmark/recorded --pause 0 --out "runs/ci-$v.json"
+          done
+
+      - name: Re-score the test run against the pre-registration
+        run: |
+          uv run python -m investigator.prereg --out runs/TEST_RESULTS.md
+          diff runs/TEST_RESULTS.md docs/results/TEST_RESULTS.md

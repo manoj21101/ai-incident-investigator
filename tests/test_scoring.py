@@ -162,7 +162,7 @@ def test_outcomes_keep_the_rationale_and_confounder_and_summaries_break_them_dow
 def test_a_long_report_lists_only_the_scenarios_with_misses():
     faults = ["no_fault", "red_herring", "retrieval_depth", "missing_document", "embedding_mismatch"]
     outcomes = []
-    for i, level in enumerate(["full", "metrics_only"]):
+    for _i, level in enumerate(["full", "metrics_only"]):
         for fault in faults:
             sc = build_scenario(fault, WORLD, level=level)
             truth = "no_incident" if fault in ("no_fault", "red_herring") else fault

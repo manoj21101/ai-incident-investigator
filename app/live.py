@@ -17,11 +17,12 @@ import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
+from collections.abc import Callable
 
 from pydantic import BaseModel, Field
 
 from benchmark.faults import build_service, make_world
+from benchmark.faults import summarize_report as _summary
 from benchmark.schemas import IncidentEvidence, MetricSummary, is_detectable_regression, redact
 from investigator.baselines import RulesOnlyInvestigator
 from investigator.diagnosis import Diagnosis
@@ -76,7 +77,7 @@ def _load_embedder(cfg: RagConfig) -> Embedder:
     os.environ["HF_HUB_OFFLINE"] = "1"
     try:
         return SentenceTransformerEmbedder(cfg.embedding_model, cfg.embedding_revision)
-    except Exception:  # noqa: BLE001  (not cached yet: any loader error means "go online")
+    except Exception:
         os.environ.pop("HF_HUB_OFFLINE")
         return SentenceTransformerEmbedder(cfg.embedding_model, cfg.embedding_revision)
     finally:
@@ -206,12 +207,6 @@ def ask(service: RagService, question: str, client: LLMClient | None, model: str
 
 
 # ---------------------------------------------------------------- evidence and investigation
-
-def _summary(report: RetrievalReport) -> MetricSummary:
-    scores = [r.top_score for r in report.results]
-    return MetricSummary(k=report.k, recall_at_k=round(report.recall_at_k, 6),
-                         mrr=round(report.mrr, 6), mean_top_score=round(sum(scores) / len(scores), 6))
-
 
 def collect_evidence(w: DemoWorld, service: RagService, level: str = "full") -> IncidentEvidence:
     """Run the 28-question eval against the live service and package what an on-call engineer

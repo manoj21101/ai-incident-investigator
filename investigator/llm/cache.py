@@ -2,7 +2,7 @@ import hashlib
 import json
 import os
 import tempfile
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from .types import LLMRequest, ProviderResponse
 
 
-class CacheMode(str, Enum):
+class CacheMode(StrEnum):
     READ_WRITE = "read_write"  # use the cache on a hit, call the provider and store on a miss
     REPLAY = "replay"          # cache only: a miss is an error (reproducible, free, offline)
     RECORD = "record"          # always call the provider and overwrite the cache

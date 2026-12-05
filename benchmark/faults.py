@@ -3,7 +3,7 @@ import random
 
 import numpy as np
 from dataclasses import dataclass
-from typing import Callable
+from collections.abc import Callable
 
 from target_app.config import RagConfig
 from target_app.embedder import Embedder
@@ -260,7 +260,8 @@ def scenario_id(
     return "inc-" + hashlib.sha256(key.encode()).hexdigest()[:8]
 
 
-def _summary(report: RetrievalReport) -> MetricSummary:
+def summarize_report(report: RetrievalReport) -> MetricSummary:
+    """Metric summary of one eval run (shared by the generator and the live demo)."""
     scores = [r.top_score for r in report.results]
     return MetricSummary(
         k=report.k,
@@ -274,7 +275,7 @@ def _build(fault_type, world, seed, params, confounder) -> tuple[ScenarioLabel, 
     injection = inject(fault_type, world, seed, params, confounder)
     service = injection.service
     report = evaluate_retrieval(service, world.questions)
-    baseline, observed = _summary(world.baseline_report), _summary(report)
+    baseline, observed = summarize_report(world.baseline_report), summarize_report(report)
     evidence = IncidentEvidence(
         serving_config=service.config.model_dump(),
         serving_config_hash=service.config.config_hash(),

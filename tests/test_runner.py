@@ -25,7 +25,7 @@ def rule_based_llm(request) -> str:
     text = request.messages[-1].content
     deltas = re.search(r"delta_recall=([+-][\d.]+) delta_mrr=([+-][\d.]+)", text)
     d_recall, d_mrr = float(deltas.group(1)), float(deltas.group(2))
-    serving = next(l for l in text.splitlines() if l.startswith("serving_config:"))
+    serving = next(ln for ln in text.splitlines() if ln.startswith("serving_config:"))
     query = re.search(r"query_embedder: (\S+)", text).group(1)
     index = re.search(r"\nindex: .*? embedder=(\S+)", text).group(1)
     if d_recall > -0.10 and d_mrr > -0.10:

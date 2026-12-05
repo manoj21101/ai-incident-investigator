@@ -1,4 +1,5 @@
 from target_app.chunker import chunk_text
+import itertools
 
 TEXT = "abcdefghij" * 10  # 100 chars
 
@@ -23,7 +24,7 @@ def test_offsets_match_text_and_cover_everything():
 
 def test_overlap_between_consecutive_chunks():
     chunks = chunk_text("d", TEXT, chunk_size=30, chunk_overlap=10)
-    for a, b in zip(chunks, chunks[1:]):
+    for a, b in itertools.pairwise(chunks):
         assert b.start == a.start + 20  # step = size - overlap
         assert a.text[-10:] == b.text[:10]
 

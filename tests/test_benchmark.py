@@ -126,6 +126,6 @@ def test_scenarios_are_deterministic_and_roundtrip(fault):
     a, b = build_scenario(fault, world()), build_scenario(fault, world())
     assert a.model_dump_json() == b.model_dump_json()
     assert Scenario.model_validate_json(a.model_dump_json()) == a
-    
+
 def test_deferred_faults_are_not_generated():
     assert not set(DEFERRED_FAULTS) & set(FAULT_TYPES)

@@ -39,7 +39,7 @@ def verdicts_from_report(report: BenchmarkReport) -> dict[str, str]:
 
 
 def paired(a: dict[str, str], b: dict[str, str], scenarios: list[Scenario]) -> dict:
-    ok = lambda v, s: v.get(s.scenario_id) == truth_label(s.label.fault_type)  # noqa: E731
+    ok = lambda v, s: v.get(s.scenario_id) == truth_label(s.label.fault_type)
     wins = sum(ok(a, s) and not ok(b, s) for s in scenarios)
     losses = sum(ok(b, s) and not ok(a, s) for s in scenarios)
     return {"a_correct": sum(ok(a, s) for s in scenarios), "b_correct": sum(ok(b, s) for s in scenarios),
@@ -53,7 +53,7 @@ def analyse(scenarios_dir: str, reports: dict[str, BenchmarkReport]) -> dict:
     for b in make_baselines(dev):
         v[b.name] = {s.scenario_id: b.investigate(s.evidence).diagnosis.verdict for s in test}
 
-    inc = lambda lvl: [s for s in test if s.label.is_incident and s.evidence_level == lvl]  # noqa: E731
+    inc = lambda lvl: [s for s in test if s.label.is_incident and s.evidence_level == lvl]
     controls = [s for s in test if not s.label.is_incident]
     l1, v2 = v["l0-v2-l1"], v["l0-v2"]
     h1 = paired(l1, v2, inc("metrics_only"))
@@ -64,15 +64,14 @@ def analyse(scenarios_dir: str, reports: dict[str, BenchmarkReport]) -> dict:
     failures = []
     if h1["p_one_sided"] >= ALPHA:
         failures.append("H1 not supported: L1 did not significantly improve metrics_only attribution")
-    if v2_minus := full["b_correct"] - full["a_correct"]:
-        if v2_minus >= 2:
-            failures.append(f"at full evidence L1 got {v2_minus} fewer incidents right than l0-v2")
+    if (v2_minus := full["b_correct"] - full["a_correct"]) and v2_minus >= 2:
+        failures.append(f"at full evidence L1 got {v2_minus} fewer incidents right than l0-v2")
     if false_alarms > 1:
         failures.append(f"{false_alarms} false alarms on the {len(controls)} control runs")
 
     def table_row(name: str) -> dict:
         vv = v[name]
-        ok = lambda s: vv.get(s.scenario_id) == truth_label(s.label.fault_type)  # noqa: E731
+        ok = lambda s: vv.get(s.scenario_id) == truth_label(s.label.fault_type)
         fams = sorted({s.label.fault_type for s in test if s.label.is_incident})
         return {"investigator": name, "correct": sum(map(ok, test)), "n": len(test),
                 "controls": sum(map(ok, controls)), "n_controls": len(controls),

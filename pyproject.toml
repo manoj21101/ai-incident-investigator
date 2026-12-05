@@ -1,30 +1,30 @@
 [project]
 name = "incident-investigator"
 version = "0.1.0"
-description = "Add your description here"
+description = "Diagnoses why a RAG app regressed, graded against no-AI baselines on a frozen, pre-registered benchmark"
 readme = "README.md"
-authors = [
-    { name = "pvieito" }
-]
 requires-python = ">=3.12"
 dependencies = [
     "faiss-cpu>=1.16.0",
-    "fastapi>=0.162.4",
     "numpy<2",
     "pydantic>=2.14.3",
-    "pyyaml>=6.0.3",
     "sentence-transformers==3.3.1",
     "torch==2.2.2",
     "transformers==4.46.3",
-    "uvicorn>=0.54.0",
 ]
 
-[project.scripts]
-incident-investigator = "incident_investigator:main"
+[tool.uv]
+package = false  # an application run from the repo root (python -m ...), not an installable library
 
-[build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
-build-backend = "uv_build"
+# Linux (CI, Cloud Run) gets CPU-only torch: the default Linux wheel pulls ~2 GB of CUDA.
+# macOS is unaffected by the marker.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [dependency-groups]
 dev = [
@@ -41,3 +41,19 @@ demo = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["benchmark/recorded", "benchmark/scenarios"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "E501",   # long lines are wrapped by hand; a handful of tables and prompts read better long
+    "I001",   # import order is load-bearing: target_app.runtime (torch) must load before faiss
+    "ISC004", # implicit concatenation is how long prompt strings are written here
+    "B905",   # zip() over lists built side by side; strict= would add noise, not safety
+    "E731",   # small named lambdas in tests and table builders read better than defs
+    "RUF005", # [*a, b] vs a + [b]: style only
+    "SIM117", # nested with-blocks in tests
+]

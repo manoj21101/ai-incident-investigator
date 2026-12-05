@@ -351,13 +351,13 @@ def format_comparison(name: str, s: Summary, baselines: dict[str, BaselineSummar
         lines.append(
             f"{label:<26}{frac(x.correct, x.n_runs) + f' {100 * x.correct / x.n_runs:.0f}%':<14}"
             f"{frac(x.incident_correct, x.incident_runs):<11}{frac(x.control_correct, x.control_runs):<10}"
-            + "".join(f"{frac(x.level_correct.get(l, 0), x.level_runs.get(l, 0)):<14}" for l in levels))
+            + "".join(f"{frac(x.level_correct.get(lv, 0), x.level_runs.get(lv, 0)):<14}" for lv in levels))
     fams = list(s.incident_attribution)
     if fams:
         lines.append("incident attribution by family and level (correct of n):")
         lines.append(f"{'family/level':<34}" + "".join(f"{lab:<26}"[:26] for lab, _ in rows))
         for fam in fams:
-            for lvl in [l for l in s.incident_attribution[fam] if l != "all"]:
+            for lvl in [lv for lv in s.incident_attribution[fam] if lv != "all"]:
                 cells = []
                 for _, x in rows:
                     b = x.incident_attribution.get(fam, {}).get(lvl)

@@ -133,13 +133,12 @@ def render():
         st.subheader("4. Approve the fix and verify")
         plan = live.FIXES[d.verdict]
         st.info(f"Proposed fix: {plan.action}")
-        if plan.apply is not None:
-            if st.button("Approve fix (human in the loop)", type="primary"):
-                before = _service(w)
-                after = plan.apply(w, before)
-                s.verification = live.verify(w, before, after)
-                s.service_after, s.fixed = after, True
-                st.session_state.pop("last_answer", None)
+        if plan.apply is not None and st.button("Approve fix (human in the loop)", type="primary"):
+            before = _service(w)
+            after = plan.apply(w, before)
+            s.verification = live.verify(w, before, after)
+            s.service_after, s.fixed = after, True
+            st.session_state.pop("last_answer", None)
         if s.verification is not None:
             v = s.verification
             st.dataframe(pd.DataFrame([

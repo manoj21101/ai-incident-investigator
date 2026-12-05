@@ -25,8 +25,8 @@ def test_render_shows_the_facts_an_investigator_needs():
     missing_ev = evidence("missing_document")
     text = render_evidence(missing_ev)
     gone = set(missing_ev.baseline_manifest.doc_ids) - set(missing_ev.index_manifest.doc_ids)
-    index_line = next(l for l in text.splitlines() if l.startswith("index:"))
-    baseline_line = next(l for l in text.splitlines() if l.startswith("baseline_index:"))
+    index_line = next(ln for ln in text.splitlines() if ln.startswith("index:"))
+    baseline_line = next(ln for ln in text.splitlines() if ln.startswith("baseline_index:"))
     for doc in gone:
         assert doc in baseline_line and doc not in index_line  # raw lists, no diff computed for L0
 
@@ -57,5 +57,5 @@ def test_untrusted_strings_cannot_break_out_of_the_fence():
     poisoned = ev.model_copy(update={"index_manifest": manifest, "query_embedder_name": evil})
     text = render_evidence(poisoned)
     assert text.count(FENCE_CLOSE) == 1 and text.count(FENCE_OPEN) == 1
-    assert "\n" not in next(l for l in text.splitlines() if l.startswith("query_embedder:"))[len("query_embedder:"):]
+    assert "\n" not in next(ln for ln in text.splitlines() if ln.startswith("query_embedder:"))[len("query_embedder:"):]
     assert "x" * 100 not in text  # long values are truncated

@@ -37,12 +37,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.fake_embedder:
         healthy, wrong = HashingEmbedder(), HashingEmbedder(salt="other")
-        make_wrong = lambda salt: HashingEmbedder(salt=salt)  # noqa: E731
+        make_wrong = lambda salt: HashingEmbedder(salt=salt)
     else:
         healthy = SentenceTransformerEmbedder(cfg.embedding_model, cfg.embedding_revision)
         dim = healthy.embed(["probe"]).shape[1]
         wrong = HashingEmbedder(dim=dim)  # same dimension, unrelated vector space
-        make_wrong = lambda salt: HashingEmbedder(dim=dim, salt=salt)  # noqa: E731
+        make_wrong = lambda salt: HashingEmbedder(dim=dim, salt=salt)
     world = make_world(docs, questions, healthy, wrong, cfg, make_wrong)
 
     everything = all_recipes()
@@ -78,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{s.scenario_id:<13} {s.label.fault_type:<19} {s.evidence_level:<13} {s.split:<5} "
                   f"{recipe.describe():<26} {ev.observed_metrics.recall_at_k:>6.3f} "
                   f"{ev.observed_metrics.mrr:>6.3f} {ev.delta_recall:>+8.3f} {ev.delta_mrr:>+7.3f} "
-                  f"{str(label.crosses_threshold):>7} {str(label.is_incident):>8}  "
+                  f"{label.crosses_threshold!s:>7} {label.is_incident!s:>8}  "
                   f"{'ok' if valid else 'EXCLUDED'}")
 
     n_test = sum(1 for r in recipes if splits[r.key()] == "test" and r not in excluded)

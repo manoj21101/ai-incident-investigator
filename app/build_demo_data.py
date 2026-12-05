@@ -13,7 +13,7 @@ from target_app import runtime  # noqa: F401  (must come before anything that im
 import argparse
 import json
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from math import comb
 from pathlib import Path
 
@@ -25,6 +25,7 @@ from investigator.l1 import measure, render_findings
 from investigator.render import render_evidence
 from investigator.runner import load_scenarios
 from investigator.scoring import BenchmarkReport
+import itertools
 
 LLM_ORDER = {"l0-v1": "L0 v1 (LLM)", "l0-v2": "L0 v2 (LLM, prompt fix)",
              "l0-v2-l1": "L0 v2 + L1 (LLM + measurements)"}
@@ -56,7 +57,7 @@ def row(name: str, kind: str, verdicts: dict[str, str], scen) -> dict:
         return verdicts.get(s.scenario_id) == truth_label(s.label.fault_type)
     inc = [s for s in scen if s.label.is_incident]
     ctl = [s for s in scen if not s.label.is_incident]
-    by = lambda lvl: [s for s in scen if s.evidence_level == lvl]  # noqa: E731
+    by = lambda lvl: [s for s in scen if s.evidence_level == lvl]
     return {
         "investigator": name, "kind": kind,
         "correct": sum(map(ok, scen)), "n": len(scen),
@@ -108,7 +109,7 @@ def build(scenarios_dir: str, results_dir: str, include_test: bool) -> dict:
         # paired comparisons between consecutive rungs and against the rules
         pairs = []
         names = list(llm_verdicts)
-        comparisons = [(a, b) for a, b in zip(names, names[1:])]
+        comparisons = [(a, b) for a, b in itertools.pairwise(names)]
         if names:
             comparisons.append((names[-1], "rules_only"))
         for a, b in comparisons:
@@ -164,7 +165,7 @@ def build(scenarios_dir: str, results_dir: str, include_test: bool) -> dict:
     registered = freeze.preregistered_hash()
     prereg = Path(freeze.PREREG_PATH)
     data["meta"] = {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_commit": git_commit(),
         "labels": ROOT_CAUSE_DEFINITIONS,
         "test_hash": digest, "test_scenarios": n_test, "registered_hash": registered,
