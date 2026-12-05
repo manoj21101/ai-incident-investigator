@@ -6,7 +6,9 @@
     "crosses_threshold": true,
     "root_cause": "Queries are embedded with 'hashing-384' but the index was built with 'sentence-transformers/all-MiniLM-L6-v2@unpinned'.",
     "fix_hint": "Embed queries with 'sentence-transformers/all-MiniLM-L6-v2@unpinned'.",
-    "seed": 0
+    "seed": 0,
+    "params": {},
+    "confounder": null
   },
   "evidence": {
     "serving_config": {
@@ -544,5 +546,6 @@
       }
     ]
   },
-  "evidence_level": "full"
+  "evidence_level": "full",
+  "split": "dev"
 }

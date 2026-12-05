@@ -1,0 +1,1419 @@
+{
+  "meta": {
+    "investigator": "l0",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "namespace": "l0-v1",
+    "repeats": 1,
+    "scenario_ids": [
+      "inc-06cbeb93",
+      "inc-093611fd",
+      "inc-0d1a10d1",
+      "inc-0e3f417c",
+      "inc-1a74ab0c",
+      "inc-1b2aba82",
+      "inc-2ffec12c",
+      "inc-4e9dc9d9",
+      "inc-53a1d4f4",
+      "inc-55fec34c",
+      "inc-5da7cec0",
+      "inc-5efa57fe",
+      "inc-5ff1f209",
+      "inc-619347da",
+      "inc-628f9853",
+      "inc-6d341d19",
+      "inc-7180de97",
+      "inc-7f73a606",
+      "inc-87f99f80",
+      "inc-8adcd20f",
+      "inc-917b3064",
+      "inc-96405c28",
+      "inc-9d5d3b4c",
+      "inc-ad71f95c",
+      "inc-bc8e4591",
+      "inc-c0495c2f",
+      "inc-d3af969c",
+      "inc-da2f3831",
+      "inc-e3f4d142",
+      "inc-e72706ab",
+      "inc-f220df1f",
+      "inc-f8cf826e",
+      "inc-fa21b40e",
+      "inc-fc3e0c93"
+    ],
+    "split": "dev",
+    "created_at": "2026-12-05T07:58:45+00:00"
+  },
+  "summary": {
+    "n_runs": 34,
+    "n_scenarios": 34,
+    "repeats": 1,
+    "correct": 28,
+    "abstained": 3,
+    "false_diagnosis": 3,
+    "format_failure": 0,
+    "false_alarm": 0,
+    "missed_incident": 0,
+    "misattributed": 3,
+    "top3_hits": 28,
+    "incident_runs": 24,
+    "incident_correct": 18,
+    "control_runs": 10,
+    "control_correct": 10,
+    "confounded_runs": 6,
+    "confounded_correct": 4,
+    "fault_runs": {
+      "embedding_mismatch": 6,
+      "harmless_change": 8,
+      "missing_document": 12,
+      "red_herring": 2,
+      "retrieval_depth": 6
+    },
+    "fault_correct": {
+      "embedding_mismatch": 3,
+      "harmless_change": 8,
+      "missing_document": 12,
+      "red_herring": 2,
+      "retrieval_depth": 3
+    },
+    "level_runs": {
+      "full": 17,
+      "metrics_only": 17
+    },
+    "level_correct": {
+      "full": 17,
+      "metrics_only": 11
+    },
+    "accuracy_by_repeat": [
+      0.823529
+    ],
+    "scenarios_always_correct": 28,
+    "scenarios_sometimes_correct": 0,
+    "scenarios_never_correct": 6,
+    "mean_agreement": 1.0,
+    "live_calls": 24,
+    "cached_calls": 10,
+    "tokens_live_in": 25379,
+    "tokens_live_out": 3341,
+    "tokens_cached_in": 10117,
+    "tokens_cached_out": 1262,
+    "cost_live_usd": 0.0,
+    "cost_list_usd": 0.0,
+    "latency_live_s": 61.264,
+    "by_scenario": [
+      {
+        "scenario_id": "inc-06cbeb93",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "full",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "retrieval_depth"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-093611fd",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-0d1a10d1",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "metrics_only",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "inconclusive"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-0e3f417c",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-1a74ab0c",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "full",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "embedding_mismatch"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-1b2aba82",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-2ffec12c",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-4e9dc9d9",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "metrics_only",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "inconclusive"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-53a1d4f4",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "metrics_only",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "inconclusive"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-55fec34c",
+        "fault_type": "harmless_change",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-5da7cec0",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-5efa57fe",
+        "fault_type": "red_herring",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-5ff1f209",
+        "fault_type": "harmless_change",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-619347da",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-628f9853",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-6d341d19",
+        "fault_type": "red_herring",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-7180de97",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "metrics_only",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-7f73a606",
+        "fault_type": "harmless_change",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-87f99f80",
+        "fault_type": "harmless_change",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-8adcd20f",
+        "fault_type": "harmless_change",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-917b3064",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "full",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "embedding_mismatch"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-96405c28",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "full",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "embedding_mismatch"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-9d5d3b4c",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-ad71f95c",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-bc8e4591",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "metrics_only",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-c0495c2f",
+        "fault_type": "harmless_change",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-d3af969c",
+        "fault_type": "harmless_change",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-da2f3831",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-e3f4d142",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-e72706ab",
+        "fault_type": "harmless_change",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-f220df1f",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "full",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "retrieval_depth"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-f8cf826e",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "metrics_only",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-fa21b40e",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-fc3e0c93",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "full",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "retrieval_depth"
+        ],
+        "agreement": 1.0
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "scenario_id": "inc-06cbeb93",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "retrieval_depth",
+      "top3": [
+        "retrieval_depth"
+      ],
+      "rationale": "The serving top_k was reduced from 5 in the baseline to 1 in the current configuration, causing a significant drop in recall and MRR.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 1151,
+      "tokens_cached_out": 121,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-093611fd",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.143, crossing the regression threshold, with specific gold documents failing to be retrieved entirely (e.g., rate-limits-v2, currencies). This points to documents absent from the index or retrieval failures.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 942,
+      "tokens_live_out": 129,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.151,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-0d1a10d1",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "inconclusive",
+      "top3": [
+        "inconclusive"
+      ],
+      "rationale": "Recall and MRR dropped significantly, but configuration fields such as index, serving_config, and query_embedder are not provided to determine the root cause.",
+      "status": "abstained",
+      "false_kind": null,
+      "in_top3": false,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 936,
+      "tokens_cached_out": 114,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-0e3f417c",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.179, crossing the regression threshold, with several gold documents failing to be retrieved at all (e.g., q012, q015). This indicates that specific expected documents are missing from the search index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 909,
+      "tokens_live_out": 184,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.625,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-1a74ab0c",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "embedding_mismatch",
+      "top3": [
+        "embedding_mismatch",
+        "inconclusive"
+      ],
+      "rationale": "A significant drop in recall and MRR occurred because queries are being embedded with 'hashing-384' while the index was built using 'sentence-transformers/all-MiniLM-L6-v2@unpinned'. This embedding mismatch severely degrades retrieval performance.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 1194,
+      "tokens_cached_out": 197,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-1b2aba82",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "no_incident"
+      ],
+      "rationale": "Recall dropped by 0.179 (exceeding the 0.10 regression threshold) because documents such as invoicing and webhooks-v2 are absent from the current index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1166,
+      "tokens_live_out": 124,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.419,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-2ffec12c",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "no_incident"
+      ],
+      "rationale": "Recall dropped by 0.143 due to documents like currencies and rate-limits-v2 being absent from the current index compared to the baseline index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1203,
+      "tokens_live_out": 167,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.958,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-4e9dc9d9",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "inconclusive",
+      "top3": [
+        "inconclusive"
+      ],
+      "rationale": "Metrics show a severe regression in recall and MRR, but most configuration fields such as serving_config, query_embedder, and index are missing, making the root cause inconclusive.",
+      "status": "abstained",
+      "false_kind": null,
+      "in_top3": false,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 928,
+      "tokens_live_out": 88,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.529,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-53a1d4f4",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "metrics_only",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "inconclusive",
+      "top3": [
+        "inconclusive"
+      ],
+      "rationale": "Recall and MRR dropped significantly, but configuration fields such as serving_config, index, and query_embedder are not provided to determine the exact cause.",
+      "status": "abstained",
+      "false_kind": null,
+      "in_top3": false,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 931,
+      "tokens_live_out": 83,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.782,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-55fec34c",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "Recall remained unchanged at 1.000 and MRR actually improved by +0.140, indicating no regression occurred.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 813,
+      "tokens_live_out": 104,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.716,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-5da7cec0",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.214 and MRR dropped by 0.110, crossing the regression threshold. Certain gold documents are completely absent from retrieval results across multiple worst questions, pointing to potential missing documents in the index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 942,
+      "tokens_live_out": 180,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.359,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-5efa57fe",
+      "fault_type": "red_herring",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "Recall decreased by only 0.071 (which is less than the 0.10 threshold) and MRR actually improved by 0.104, so no regression incident occurred.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 1057,
+      "tokens_cached_out": 89,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-5ff1f209",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "There is no regression, as delta_recall and delta_mrr are both 0.000 compared to the baseline.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1234,
+      "tokens_live_out": 122,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.073,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-619347da",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document"
+      ],
+      "rationale": "Recall dropped by 0.143 due to documents like invoicing and webhooks-v2 being absent from the current index compared to the baseline index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 1222,
+      "tokens_cached_out": 122,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-628f9853",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "embedding_mismatch",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.143 (exceeding the 0.10 threshold), with specific questions (such as q015 and q016) completely missing their gold documents from the retrieved top results. This indicates that expected searchable documents may be absent from the index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 964,
+      "tokens_live_out": 234,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.344,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-6d341d19",
+      "fault_type": "red_herring",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "Recall dropped by 0.071 (which is less than the 0.10 regression threshold), while MRR improved by 0.104. Therefore, no meaningful regression occurred.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 792,
+      "tokens_cached_out": 128,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-7180de97",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "metrics_only",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.179 (exceeding the 0.10 threshold) while MRR actually improved, and specific gold documents failed to be retrieved entirely across multiple queries, suggesting they are absent from the index.",
+      "status": "false_diagnosis",
+      "false_kind": "misattributed",
+      "in_top3": false,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 761,
+      "tokens_live_out": 130,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.963,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-7f73a606",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "There is no regression because delta_recall and delta_mrr are both +0.000 compared to the baseline.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 962,
+      "tokens_cached_out": 102,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-87f99f80",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "There is no regression because recall and MRR delta are both +0.000 compared to the baseline.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1232,
+      "tokens_live_out": 93,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.372,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-8adcd20f",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "The metrics show that recall remained unchanged at 1.000 and MRR actually improved by 0.054, meaning there is no regression.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 960,
+      "tokens_live_out": 80,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.275,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-917b3064",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "embedding_mismatch",
+      "top3": [
+        "embedding_mismatch",
+        "inconclusive"
+      ],
+      "rationale": "Recall and MRR dropped significantly due to an embedding mismatch where queries are embedded with 'hashing-384-c' while the index was built using 'sentence-transformers/all-MiniLM-L6-v2'.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1188,
+      "tokens_live_out": 171,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.752,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-96405c28",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "full",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "embedding_mismatch",
+      "top3": [
+        "embedding_mismatch"
+      ],
+      "rationale": "The serving query_embedder is configured as 'hashing-384', while the index was built with 'sentence-transformers/all-MiniLM-L6-v2@unpinned', causing a catastrophic drop in retrieval performance (delta_recall=-0.714, delta_mrr=-0.637).",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1184,
+      "tokens_live_out": 163,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.266,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-9d5d3b4c",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "no_incident"
+      ],
+      "rationale": "Recall and MRR dropped significantly due to documents present in the baseline index (like config-defaults, currencies, rate-limits-v2) being absent from the current index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1199,
+      "tokens_live_out": 176,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 4.262,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-ad71f95c",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "stale_index",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.214 and MRR by 0.149, meeting the regression threshold. Certain gold documents (such as webhooks-v1 and invoicing) are missing from the retrieved results entirely, pointing to missing documents or a stale index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 955,
+      "tokens_live_out": 162,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.98,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-bc8e4591",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "stale_index"
+      ],
+      "rationale": "Recall and MRR dropped significantly compared to the baseline, with multiple gold documents failing to be retrieved in top results due to absent or outdated index entries.",
+      "status": "false_diagnosis",
+      "false_kind": "misattributed",
+      "in_top3": false,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 881,
+      "tokens_cached_out": 110,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-c0495c2f",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "There is no regression because delta_recall and delta_mrr are both +0.000 compared to the baseline.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 962,
+      "tokens_cached_out": 102,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-d3af969c",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "There is no regression because recall remained unchanged at 1.000 and MRR actually improved by 0.140 compared to the baseline.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1082,
+      "tokens_live_out": 90,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.71,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-da2f3831",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "no_incident"
+      ],
+      "rationale": "Recall and MRR dropped significantly due to documents being absent from the current index compared to the baseline. Specifically, gold documents such as webhooks-v1, webhooks-v2, and invoicing are missing from the current index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1211,
+      "tokens_live_out": 125,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.978,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-e3f4d142",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.143 versus the baseline because the current index contains fewer documents and chunks (12 documents, 23 chunks) compared to the baseline (14 documents, 27 chunks), causing complete retrieval failures for gold documents like api-keys and webhooks-v2.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1224,
+      "tokens_live_out": 197,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.738,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-e72706ab",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "There is no regression, as recall remained unchanged at 1.000 and MRR actually improved by 0.054.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1225,
+      "tokens_live_out": 124,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.441,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-f220df1f",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "full",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "retrieval_depth",
+      "top3": [
+        "retrieval_depth",
+        "no_incident"
+      ],
+      "rationale": "A regression occurred because serving_config reduced top_k to 1 compared to baseline_config's top_k of 5, causing delta_recall to drop by 0.179.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1026,
+      "tokens_live_out": 131,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.658,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-f8cf826e",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.179 (exceeding the 0.10 regression threshold) while MRR dropped by 0.057, with several questions failing to retrieve gold documents entirely. Since configuration fields are largely omitted, missing documents in the index are the most plausible cause of the retrieval failures.",
+      "status": "false_diagnosis",
+      "false_kind": "misattributed",
+      "in_top3": false,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 915,
+      "tokens_live_out": 144,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.627,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-fa21b40e",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.143 (exceeding the 0.10 regression threshold) with multiple gold documents failing to appear in the top results entirely. This indicates that relevant documents are absent from the index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 960,
+      "tokens_cached_out": 177,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-fc3e0c93",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "retrieval_depth",
+      "top3": [
+        "retrieval_depth"
+      ],
+      "rationale": "The serving top_k was decreased from 5 in the baseline to 2 in the current configuration, causing recall to drop by 0.179 (exceeding the 0.10 regression threshold).",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1185,
+      "tokens_live_out": 140,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.286,
+      "error": null
+    }
+  ]
+}

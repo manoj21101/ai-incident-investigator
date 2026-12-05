@@ -6,7 +6,9 @@
     "crosses_threshold": false,
     "root_cause": "No fault injected; the system is healthy.",
     "fix_hint": "No action needed.",
-    "seed": 0
+    "seed": 0,
+    "params": {},
+    "confounder": null
   },
   "evidence": {
     "serving_config": null,
@@ -448,5 +450,6 @@
       }
     ]
   },
-  "evidence_level": "metrics_only"
+  "evidence_level": "metrics_only",
+  "split": "test"
 }

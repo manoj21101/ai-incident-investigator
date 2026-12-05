@@ -6,7 +6,9 @@
     "crosses_threshold": true,
     "root_cause": "Serving top_k was lowered from 5 to 1.",
     "fix_hint": "Restore top_k to 5.",
-    "seed": 0
+    "seed": 0,
+    "params": {},
+    "confounder": null
   },
   "evidence": {
     "serving_config": {
@@ -457,5 +459,6 @@
       }
     ]
   },
-  "evidence_level": "full"
+  "evidence_level": "full",
+  "split": "dev"
 }

@@ -6,7 +6,9 @@
     "crosses_threshold": true,
     "root_cause": "Documents ['invoicing', 'webhooks-v2'] are missing from the index.",
     "fix_hint": "Rebuild the index including ['invoicing', 'webhooks-v2'].",
-    "seed": 0
+    "seed": 0,
+    "params": {},
+    "confounder": null
   },
   "evidence": {
     "serving_config": null,
@@ -449,5 +451,6 @@
       }
     ]
   },
-  "evidence_level": "metrics_only"
+  "evidence_level": "metrics_only",
+  "split": "dev"
 }

@@ -6,7 +6,9 @@
     "crosses_threshold": false,
     "root_cause": "No real fault: chunk_size was changed from 512 to 128, which does not meaningfully degrade retrieval.",
     "fix_hint": "No action needed.",
-    "seed": 0
+    "seed": 0,
+    "params": {},
+    "confounder": null
   },
   "evidence": {
     "serving_config": {
@@ -494,5 +496,6 @@
       }
     ]
   },
-  "evidence_level": "full"
+  "evidence_level": "full",
+  "split": "dev"
 }
