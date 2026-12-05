@@ -42,8 +42,6 @@ st.caption("Why did my RAG app get worse? An investigator that diagnoses retriev
 tab_live, tab_overview, tab_explorer, tab_rigour = st.tabs(
     ["Live demo", "Overview and results", "Incident explorer", "How we keep it honest"])
 
-with tab_live:
-    live_tab.render()
 
 # ---------------------------------------------------------------- overview
 with tab_overview:
@@ -70,7 +68,7 @@ digraph G { rankdir=LR; node [shape=box, style="rounded", fontname="Helvetica", 
   grade [label="Grade vs truth"];
   app -> inj -> ev; ev -> l1 -> inv; ev -> inv; inv -> grade; }""", use_container_width=True)
 
-    split = st.radio("Split", splits, horizontal=True, key="ov_split",
+    split = st.radio("Split", splits, horizontal=True, key="ov_split", index=len(splits) - 1,
                      help="dev = practice set used while building; test = frozen final exam")
     sd = data["splits"][split]
     table = pd.DataFrame(sd["table"])
@@ -124,14 +122,26 @@ digraph G { rankdir=LR; node [shape=box, style="rounded", fontname="Helvetica", 
             "the same measurements get 17/17**. The facts were there; the LLM did not use them.\n"
             "- Dev is where we designed things, so it flatters everyone. The test split decides.")
     else:
-        st.markdown("Test-split results, run once on tagged code against the pre-registered plan. "
-                    "See *How we keep it honest* for the paired comparisons.")
+        st.markdown(
+            "- **The final exam, run once** on frozen, tagged code, scored against criteria written "
+            "before L1 existed. It includes two fault types never seen while building.\n"
+            "- **Four simple rules beat every LLM version** at metrics only (24 of 30 incidents, "
+            "against 18 for the best LLM).\n"
+            "- **L1 failed its pre-registered test.** It helped the LLM on 4 incidents and hurt it on "
+            "1 (p = 0.19, not significant).\n"
+            "- **The clearest miss:** when every query returned only 1 document, the LLM still blamed "
+            "missing documents (0 of 6), even with that fact written in its input. The rules got 6 of 6.\n"
+            "- **The LLM still beats a one-line threshold rule** (18 vs 6, p = 0.0002) and raised "
+            "**no false alarms** on any healthy system.\n"
+            "- **Nobody diagnosed the unseen stale-corpus fault** at metrics only. New failure types "
+            "remain the open problem, which is where experiments (L3) would come in.\n"
+            "- The prompt fix that helped on dev did **not** hold on test: held-out data matters.")
 
 # ---------------------------------------------------------------- explorer
 with tab_explorer:
     scen = pd.DataFrame(data["scenarios"])
     f1, f2, f3, f4 = st.columns(4)
-    split_x = f1.selectbox("Split", splits, key="ex_split")
+    split_x = f1.selectbox("Split", splits, key="ex_split", index=len(splits) - 1)
     level_x = f2.selectbox("Evidence level", ["metrics_only", "full"])
     fams = sorted(scen.loc[scen["split"] == split_x, "family"].unique())
     fam_x = f3.selectbox("Family", ["any"] + fams)
@@ -215,8 +225,15 @@ with tab_rigour:
     with st.expander("Read the pre-registration"):
         st.markdown(meta["prereg_text"])
 
+    if meta.get("test_results_md"):
+        st.subheader("The verdict, scored exactly as pre-registered")
+        with st.expander("Read the full test results (docs/results/TEST_RESULTS.md)", expanded=True):
+            md = meta["test_results_md"]
+            md = md.replace("\n## ", "\n#### ").replace("# Test-split results", "### Test-split results", 1)
+            st.markdown(md)
+
     for split in splits:
-        st.subheader(f"Paired comparisons on {split} (incidents only, exact McNemar)")
+        st.subheader(f"Paired comparisons on {split} (incidents only, exact McNemar, two-sided)")
         st.caption("Both investigators answer the same incidents, so only the disagreements count. "
                    "'A only' = incidents A got right and B got wrong.")
         pairs = pd.DataFrame(data["splits"][split]["paired"]).rename(
@@ -234,3 +251,9 @@ with tab_rigour:
         "- Production has no gold labels; this evidence assumes a labelled eval run.")
     st.caption(f"Data built {meta['generated_at']} from commit {meta['git_commit']}. "
                "Replay only: this page makes no API calls.")
+
+# ---------------------------------------------------------------- live demo
+# Rendered last on purpose: loading the embedding model takes a while on first run, and the
+# results tabs (already filled above) stay usable meanwhile.
+with tab_live:
+    live_tab.render()

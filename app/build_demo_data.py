@@ -171,6 +171,8 @@ def build(scenarios_dir: str, results_dir: str, include_test: bool) -> dict:
         "hash_matches": digest == registered,
         "prereg_text": prereg.read_text(encoding="utf-8") if prereg.exists() else "",
         "include_test": include_test,
+        "test_results_md": (results / "TEST_RESULTS.md").read_text(encoding="utf-8")
+        if include_test and (results / "TEST_RESULTS.md").exists() else "",
     }
     return data
 
