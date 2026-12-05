@@ -1,0 +1,3215 @@
+{
+  "meta": {
+    "investigator": "l0-v2",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "namespace": "l0-v2",
+    "repeats": 1,
+    "scenario_ids": [
+      "inc-06cbeb93",
+      "inc-093611fd",
+      "inc-0d1a10d1",
+      "inc-0e3f417c",
+      "inc-1a74ab0c",
+      "inc-1b2aba82",
+      "inc-2ffec12c",
+      "inc-4e9dc9d9",
+      "inc-53a1d4f4",
+      "inc-55fec34c",
+      "inc-5da7cec0",
+      "inc-5efa57fe",
+      "inc-5ff1f209",
+      "inc-619347da",
+      "inc-628f9853",
+      "inc-6d341d19",
+      "inc-7180de97",
+      "inc-7f73a606",
+      "inc-87f99f80",
+      "inc-8adcd20f",
+      "inc-917b3064",
+      "inc-96405c28",
+      "inc-9d5d3b4c",
+      "inc-ad71f95c",
+      "inc-bc8e4591",
+      "inc-c0495c2f",
+      "inc-d3af969c",
+      "inc-da2f3831",
+      "inc-e3f4d142",
+      "inc-e72706ab",
+      "inc-f220df1f",
+      "inc-f8cf826e",
+      "inc-fa21b40e",
+      "inc-fc3e0c93"
+    ],
+    "split": "dev",
+    "created_at": "2026-12-05T10:42:38+00:00",
+    "git_commit": null,
+    "git_tag": null,
+    "test_scenarios_sha256": null
+  },
+  "summary": {
+    "n_runs": 34,
+    "n_scenarios": 34,
+    "repeats": 1,
+    "correct": 31,
+    "abstained": 0,
+    "false_diagnosis": 3,
+    "format_failure": 0,
+    "false_alarm": 0,
+    "missed_incident": 0,
+    "misattributed": 3,
+    "top3_hits": 31,
+    "incident_runs": 24,
+    "incident_correct": 21,
+    "control_runs": 10,
+    "control_correct": 10,
+    "confounded_runs": 6,
+    "confounded_correct": 6,
+    "fault_runs": {
+      "embedding_mismatch": 6,
+      "harmless_change": 8,
+      "missing_document": 12,
+      "red_herring": 2,
+      "retrieval_depth": 6
+    },
+    "fault_correct": {
+      "embedding_mismatch": 6,
+      "harmless_change": 8,
+      "missing_document": 11,
+      "red_herring": 2,
+      "retrieval_depth": 4
+    },
+    "level_runs": {
+      "full": 17,
+      "metrics_only": 17
+    },
+    "level_correct": {
+      "full": 17,
+      "metrics_only": 14
+    },
+    "incident_attribution": {
+      "embedding_mismatch": {
+        "full": {
+          "n": 3,
+          "correct": 3,
+          "abstained": 0,
+          "wrong": 0,
+          "format_failure": 0
+        },
+        "metrics_only": {
+          "n": 3,
+          "correct": 3,
+          "abstained": 0,
+          "wrong": 0,
+          "format_failure": 0
+        },
+        "all": {
+          "n": 6,
+          "correct": 6,
+          "abstained": 0,
+          "wrong": 0,
+          "format_failure": 0
+        }
+      },
+      "missing_document": {
+        "full": {
+          "n": 6,
+          "correct": 6,
+          "abstained": 0,
+          "wrong": 0,
+          "format_failure": 0
+        },
+        "metrics_only": {
+          "n": 6,
+          "correct": 5,
+          "abstained": 0,
+          "wrong": 1,
+          "format_failure": 0
+        },
+        "all": {
+          "n": 12,
+          "correct": 11,
+          "abstained": 0,
+          "wrong": 1,
+          "format_failure": 0
+        }
+      },
+      "retrieval_depth": {
+        "full": {
+          "n": 3,
+          "correct": 3,
+          "abstained": 0,
+          "wrong": 0,
+          "format_failure": 0
+        },
+        "metrics_only": {
+          "n": 3,
+          "correct": 1,
+          "abstained": 0,
+          "wrong": 2,
+          "format_failure": 0
+        },
+        "all": {
+          "n": 6,
+          "correct": 4,
+          "abstained": 0,
+          "wrong": 2,
+          "format_failure": 0
+        }
+      }
+    },
+    "incident_by_level": {
+      "full": {
+        "n": 12,
+        "correct": 12,
+        "abstained": 0,
+        "wrong": 0,
+        "format_failure": 0
+      },
+      "metrics_only": {
+        "n": 12,
+        "correct": 9,
+        "abstained": 0,
+        "wrong": 3,
+        "format_failure": 0
+      }
+    },
+    "controls_breakdown": {
+      "n": 10,
+      "correct": 10,
+      "abstained": 0,
+      "wrong": 0,
+      "format_failure": 0
+    },
+    "accuracy_by_repeat": [
+      0.911765
+    ],
+    "scenarios_always_correct": 31,
+    "scenarios_sometimes_correct": 0,
+    "scenarios_never_correct": 3,
+    "mean_agreement": 1.0,
+    "live_calls": 29,
+    "cached_calls": 5,
+    "tokens_live_in": 31293,
+    "tokens_live_out": 4472,
+    "tokens_cached_in": 5036,
+    "tokens_cached_out": 678,
+    "cost_live_usd": 0.0,
+    "cost_list_usd": 0.0,
+    "latency_live_s": 79.11,
+    "by_scenario": [
+      {
+        "scenario_id": "inc-06cbeb93",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "full",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "retrieval_depth"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-093611fd",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-0d1a10d1",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "metrics_only",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "embedding_mismatch"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-0e3f417c",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-1a74ab0c",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "full",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "embedding_mismatch"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-1b2aba82",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-2ffec12c",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-4e9dc9d9",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "metrics_only",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "embedding_mismatch"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-53a1d4f4",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "metrics_only",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "embedding_mismatch"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-55fec34c",
+        "fault_type": "harmless_change",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-5da7cec0",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-5efa57fe",
+        "fault_type": "red_herring",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-5ff1f209",
+        "fault_type": "harmless_change",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-619347da",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-628f9853",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "retrieval_depth"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-6d341d19",
+        "fault_type": "red_herring",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-7180de97",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "metrics_only",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "retrieval_depth"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-7f73a606",
+        "fault_type": "harmless_change",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-87f99f80",
+        "fault_type": "harmless_change",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-8adcd20f",
+        "fault_type": "harmless_change",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-917b3064",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "full",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "embedding_mismatch"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-96405c28",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "full",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "embedding_mismatch"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-9d5d3b4c",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-ad71f95c",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-bc8e4591",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "metrics_only",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "stale_index"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-c0495c2f",
+        "fault_type": "harmless_change",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-d3af969c",
+        "fault_type": "harmless_change",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-da2f3831",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-e3f4d142",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-e72706ab",
+        "fault_type": "harmless_change",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-f220df1f",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "full",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "retrieval_depth"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-f8cf826e",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "metrics_only",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-fa21b40e",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-fc3e0c93",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "full",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "retrieval_depth"
+        ],
+        "agreement": 1.0
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "scenario_id": "inc-06cbeb93",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "retrieval_depth",
+      "top3": [
+        "retrieval_depth"
+      ],
+      "rationale": "The serving top_k was decreased from 5 in the baseline to 1, causing a significant drop in recall and MRR.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 1171,
+      "tokens_cached_out": 93,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-093611fd",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "retrieval_depth"
+      ],
+      "rationale": "Recall dropped by 0.143 (exceeding the 0.10 regression threshold) with specific gold documents completely missing from the retrieved results in several worst questions.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 971,
+      "tokens_cached_out": 116,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-0d1a10d1",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "embedding_mismatch",
+      "top3": [
+        "embedding_mismatch",
+        "missing_document",
+        "stale_index"
+      ],
+      "rationale": "Both recall and MRR dropped severely (delta_recall=-0.679, delta_mrr=-0.607), with top scores plummeting, strongly indicating an embedding mismatch or index out-of-sync issue.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 965,
+      "tokens_cached_out": 220,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-0e3f417c",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "stale_index"
+      ],
+      "rationale": "Recall dropped by 0.179 (exceeding the 0.10 threshold), driven by queries for specific gold documents (such as disputes and webhooks-v2) that are not retrieved at all, indicating missing documents in the search index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 938,
+      "tokens_cached_out": 179,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-1a74ab0c",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "embedding_mismatch",
+      "top3": [
+        "embedding_mismatch",
+        "stale_index"
+      ],
+      "rationale": "Recall and MRR dropped significantly due to an embedding mismatch, as the query_embedder uses hashing-384 while the index was built with sentence-transformers/all-MiniLM-L6-v2.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1214,
+      "tokens_live_out": 186,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 4.845,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-1b2aba82",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "stale_index"
+      ],
+      "rationale": "Observed recall dropped by 0.179 compared to the baseline, which exceeds the regression threshold of 0.10. This is primarily caused by missing documents in the current index (such as invoicing and webhooks-v2) that are present in the baseline index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1186,
+      "tokens_live_out": 202,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.336,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-2ffec12c",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "stale_index"
+      ],
+      "rationale": "Recall dropped by 0.143 due to missing documents in the index compared to the baseline (such as currencies and rate-limits-v2 being absent).",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1223,
+      "tokens_live_out": 117,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.981,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-4e9dc9d9",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "embedding_mismatch",
+      "top3": [
+        "embedding_mismatch",
+        "stale_index",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.536 and MRR by 0.518, with mean top score dropping sharply to 0.087, strongly pointing to an embedding mismatch between queries and the index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 957,
+      "tokens_live_out": 226,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 5.929,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-53a1d4f4",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "metrics_only",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "embedding_mismatch",
+      "top3": [
+        "embedding_mismatch",
+        "missing_document",
+        "stale_index"
+      ],
+      "rationale": "Recall dropped by 0.714 and MRR dropped by 0.637 compared to the baseline, indicating a severe retrieval failure. This sharp degradation across multiple topics suggests an embedding model mismatch between queries and the index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 960,
+      "tokens_live_out": 217,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.338,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-55fec34c",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "The metrics show that recall remained unchanged at 1.000 while MRR actually improved by 0.140, indicating no regression occurred.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 842,
+      "tokens_live_out": 79,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.621,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-5da7cec0",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "embedding_mismatch",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.214 and MRR by 0.110 compared to the baseline, meeting the regression criteria. Specific gold documents like rate-limits-v2 and currencies are completely absent from the top retrieved results, suggesting missing or outdated index documents.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 971,
+      "tokens_live_out": 159,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.624,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-5efa57fe",
+      "fault_type": "red_herring",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "Recall decreased by only 0.071 (which is less than the 0.10 regression threshold) while MRR improved by 0.104, so no meaningful regression occurred.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1077,
+      "tokens_live_out": 137,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 4.205,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-5ff1f209",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "The metrics show zero degradation in recall and MRR compared to the baseline. Therefore, no regression incident has occurred.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1254,
+      "tokens_live_out": 70,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.547,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-619347da",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "stale_index"
+      ],
+      "rationale": "Recall dropped by 0.143 due to missing documents (such as invoicing and webhooks-v2) in the active index compared to the baseline index.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1242,
+      "tokens_live_out": 173,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.222,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-628f9853",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "retrieval_depth",
+      "top3": [
+        "retrieval_depth",
+        "inconclusive"
+      ],
+      "rationale": "Observed recall dropped by 0.143 versus the baseline, meeting the regression threshold. The evidence is partially withheld, but retrieval depth or indexing issues are possible causes.",
+      "status": "false_diagnosis",
+      "false_kind": "misattributed",
+      "in_top3": false,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 993,
+      "tokens_live_out": 113,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.537,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-6d341d19",
+      "fault_type": "red_herring",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "Recall dropped by only 0.071 (which is less than the 0.10 regression threshold) while MRR actually improved by 0.104. Therefore, no meaningful regression occurred.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 821,
+      "tokens_live_out": 115,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.13,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-7180de97",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "metrics_only",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "retrieval_depth",
+      "top3": [
+        "retrieval_depth",
+        "missing_document"
+      ],
+      "rationale": "Recall dropped by 0.179 (exceeding the 0.10 regression threshold) while MRR slightly improved, indicating potential constraints in top_k retrieval depth causing relevant documents to be missed entirely for specific queries.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 790,
+      "tokens_live_out": 180,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.585,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-7f73a606",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "The metrics show zero change in recall and MRR compared to the baseline, confirming no regression occurred.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 991,
+      "tokens_live_out": 70,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.952,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-87f99f80",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "There is no regression as recall and MRR remained identical between the baseline and the current service (delta_recall=+0.000, delta_mrr=+0.000), with an increase in top_k from 5 to 8.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1252,
+      "tokens_live_out": 115,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 4.642,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-8adcd20f",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "The observed recall delta is 0.000 and MRR delta is +0.054, meaning there is no regression in retrieval performance.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 989,
+      "tokens_live_out": 79,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 4.207,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-917b3064",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "embedding_mismatch",
+      "top3": [
+        "embedding_mismatch",
+        "inconclusive"
+      ],
+      "rationale": "The query embedder uses hashing-384-c while the index was built with sentence-transformers/all-MiniLM-L6-v2@unpinned, causing severe degradation in recall and MRR.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1208,
+      "tokens_live_out": 124,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.652,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-96405c28",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "full",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "embedding_mismatch",
+      "top3": [
+        "embedding_mismatch",
+        "stale_index"
+      ],
+      "rationale": "Recall and MRR dropped significantly due to an embedding model mismatch where the query_embedder is 'hashing-384' while the index was built with 'sentence-transformers/all-MiniLM-L6-v2'.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1204,
+      "tokens_live_out": 195,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.318,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-9d5d3b4c",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "no_incident"
+      ],
+      "rationale": "Recall and MRR dropped significantly due to documents present in the baseline index being absent from the current index, as seen in the missing gold documents for worst questions.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1219,
+      "tokens_live_out": 167,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.284,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-ad71f95c",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "retrieval_depth"
+      ],
+      "rationale": "Recall dropped by 0.214 and MRR dropped by 0.149, meeting the regression criteria. Certain documents like webhooks-v1 and invoicing are completely missing from the retrieved results, pointing to a missing_document issue.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 984,
+      "tokens_live_out": 128,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.651,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-bc8e4591",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "stale_index",
+      "top3": [
+        "stale_index",
+        "missing_document"
+      ],
+      "rationale": "Recall dropped by 0.393 and MRR by 0.164, exceeding the regression threshold. The worst questions show retrieval of older or mismatched document versions (e.g., v1 vs v2), indicating a stale index or outdated corpus.",
+      "status": "false_diagnosis",
+      "false_kind": "misattributed",
+      "in_top3": false,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 910,
+      "tokens_live_out": 181,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.371,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-c0495c2f",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "The metrics show zero change in recall and MRR compared to the baseline, confirming no regression occurred.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 991,
+      "tokens_cached_out": 70,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-d3af969c",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident",
+        "stale_index"
+      ],
+      "rationale": "There is no regression since recall remained unchanged (+0.000) and MRR improved (+0.140) compared to the baseline.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1102,
+      "tokens_live_out": 176,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.209,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-da2f3831",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "stale_index"
+      ],
+      "rationale": "Recall and MRR dropped significantly due to missing documents in the serving index compared to the baseline index. Specifically, documents like webhooks-v1, webhooks-v2, and invoicing are absent from the current index, causing queries with those gold documents to fail.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1231,
+      "tokens_live_out": 191,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 4.44,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-e3f4d142",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "stale_index",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.143 due to missing documents ('api-keys' and 'webhooks-v2') in the current index compared to the baseline index, causing zero recall on questions querying those documents.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1244,
+      "tokens_live_out": 152,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.342,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-e72706ab",
+      "fault_type": "harmless_change",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "rationale": "No regression occurred, as recall remained at 1.000 and MRR actually improved by +0.054 compared to the baseline.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1245,
+      "tokens_live_out": 125,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.433,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-f220df1f",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "full",
+      "confounder": "chunk128",
+      "run_index": 0,
+      "verdict": "retrieval_depth",
+      "top3": [
+        "retrieval_depth",
+        "stale_index"
+      ],
+      "rationale": "Recall dropped by 0.179 because the serving configuration reduced top_k from 5 to 1. This restricted the number of retrieved results per query.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1046,
+      "tokens_live_out": 188,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.713,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-f8cf826e",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.179 (exceeding the 0.10 threshold), driven by queries completely missing their gold documents (e.g., q006, q012, q013, q017, q018), which points to missing documents in the index.",
+      "status": "false_diagnosis",
+      "false_kind": "misattributed",
+      "in_top3": false,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 944,
+      "tokens_live_out": 197,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.1,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-fa21b40e",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "stale_index",
+        "inconclusive"
+      ],
+      "rationale": "Recall dropped by 0.143, crossing the 0.10 regression threshold. Specific gold documents like webhooks-v2 and invoicing are completely missing from retrieval results in the worst questions.",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 989,
+      "tokens_live_out": 221,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 2.734,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-fc3e0c93",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "full",
+      "confounder": null,
+      "run_index": 0,
+      "verdict": "retrieval_depth",
+      "top3": [
+        "retrieval_depth",
+        "no_incident"
+      ],
+      "rationale": "The serving top_k was reduced from 5 to 2, causing recall to drop by 0.179 (exceeding the 0.10 regression threshold).",
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 1205,
+      "tokens_live_out": 189,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 3.162,
+      "error": null
+    }
+  ],
+  "baselines": {
+    "majority": {
+      "description": "always 'missing_document' (most common true label in dev)",
+      "summary": {
+        "n_runs": 34,
+        "n_scenarios": 34,
+        "repeats": 1,
+        "correct": 12,
+        "abstained": 0,
+        "false_diagnosis": 22,
+        "format_failure": 0,
+        "false_alarm": 10,
+        "missed_incident": 0,
+        "misattributed": 12,
+        "top3_hits": 12,
+        "incident_runs": 24,
+        "incident_correct": 12,
+        "control_runs": 10,
+        "control_correct": 0,
+        "confounded_runs": 6,
+        "confounded_correct": 2,
+        "fault_runs": {
+          "embedding_mismatch": 6,
+          "harmless_change": 8,
+          "missing_document": 12,
+          "red_herring": 2,
+          "retrieval_depth": 6
+        },
+        "fault_correct": {
+          "missing_document": 12
+        },
+        "level_runs": {
+          "full": 17,
+          "metrics_only": 17
+        },
+        "level_correct": {
+          "full": 6,
+          "metrics_only": 6
+        },
+        "incident_attribution": {
+          "embedding_mismatch": {
+            "full": {
+              "n": 3,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 3,
+              "format_failure": 0
+            },
+            "metrics_only": {
+              "n": 3,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 3,
+              "format_failure": 0
+            },
+            "all": {
+              "n": 6,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 6,
+              "format_failure": 0
+            }
+          },
+          "missing_document": {
+            "full": {
+              "n": 6,
+              "correct": 6,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            },
+            "metrics_only": {
+              "n": 6,
+              "correct": 6,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            },
+            "all": {
+              "n": 12,
+              "correct": 12,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            }
+          },
+          "retrieval_depth": {
+            "full": {
+              "n": 3,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 3,
+              "format_failure": 0
+            },
+            "metrics_only": {
+              "n": 3,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 3,
+              "format_failure": 0
+            },
+            "all": {
+              "n": 6,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 6,
+              "format_failure": 0
+            }
+          }
+        },
+        "incident_by_level": {
+          "full": {
+            "n": 12,
+            "correct": 6,
+            "abstained": 0,
+            "wrong": 6,
+            "format_failure": 0
+          },
+          "metrics_only": {
+            "n": 12,
+            "correct": 6,
+            "abstained": 0,
+            "wrong": 6,
+            "format_failure": 0
+          }
+        },
+        "controls_breakdown": {
+          "n": 10,
+          "correct": 0,
+          "abstained": 0,
+          "wrong": 10,
+          "format_failure": 0
+        },
+        "accuracy_by_repeat": [
+          0.352941
+        ],
+        "scenarios_always_correct": 12,
+        "scenarios_sometimes_correct": 0,
+        "scenarios_never_correct": 22,
+        "mean_agreement": 1.0,
+        "live_calls": 0,
+        "cached_calls": 0,
+        "tokens_live_in": 0,
+        "tokens_live_out": 0,
+        "tokens_cached_in": 0,
+        "tokens_cached_out": 0,
+        "cost_live_usd": 0.0,
+        "cost_list_usd": 0.0,
+        "latency_live_s": 0.0,
+        "by_scenario": [
+          {
+            "scenario_id": "inc-06cbeb93",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "full",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-093611fd",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-0d1a10d1",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "metrics_only",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-0e3f417c",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-1a74ab0c",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "full",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-1b2aba82",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-2ffec12c",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-4e9dc9d9",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "metrics_only",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-53a1d4f4",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "metrics_only",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-55fec34c",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-5da7cec0",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-5efa57fe",
+            "fault_type": "red_herring",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-5ff1f209",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-619347da",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-628f9853",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-6d341d19",
+            "fault_type": "red_herring",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-7180de97",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "metrics_only",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-7f73a606",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-87f99f80",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-8adcd20f",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-917b3064",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "full",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-96405c28",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "full",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-9d5d3b4c",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-ad71f95c",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-bc8e4591",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "metrics_only",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-c0495c2f",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-d3af969c",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-da2f3831",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-e3f4d142",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-e72706ab",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-f220df1f",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "full",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-f8cf826e",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "metrics_only",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-fa21b40e",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-fc3e0c93",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "full",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          }
+        ]
+      }
+    },
+    "threshold_rule": {
+      "description": "ADR 004 threshold: below it 'no_incident', above it 'missing_document' (most common incident cause in dev)",
+      "summary": {
+        "n_runs": 34,
+        "n_scenarios": 34,
+        "repeats": 1,
+        "correct": 22,
+        "abstained": 0,
+        "false_diagnosis": 12,
+        "format_failure": 0,
+        "false_alarm": 0,
+        "missed_incident": 0,
+        "misattributed": 12,
+        "top3_hits": 22,
+        "incident_runs": 24,
+        "incident_correct": 12,
+        "control_runs": 10,
+        "control_correct": 10,
+        "confounded_runs": 6,
+        "confounded_correct": 2,
+        "fault_runs": {
+          "embedding_mismatch": 6,
+          "harmless_change": 8,
+          "missing_document": 12,
+          "red_herring": 2,
+          "retrieval_depth": 6
+        },
+        "fault_correct": {
+          "harmless_change": 8,
+          "missing_document": 12,
+          "red_herring": 2
+        },
+        "level_runs": {
+          "full": 17,
+          "metrics_only": 17
+        },
+        "level_correct": {
+          "full": 11,
+          "metrics_only": 11
+        },
+        "incident_attribution": {
+          "embedding_mismatch": {
+            "full": {
+              "n": 3,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 3,
+              "format_failure": 0
+            },
+            "metrics_only": {
+              "n": 3,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 3,
+              "format_failure": 0
+            },
+            "all": {
+              "n": 6,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 6,
+              "format_failure": 0
+            }
+          },
+          "missing_document": {
+            "full": {
+              "n": 6,
+              "correct": 6,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            },
+            "metrics_only": {
+              "n": 6,
+              "correct": 6,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            },
+            "all": {
+              "n": 12,
+              "correct": 12,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            }
+          },
+          "retrieval_depth": {
+            "full": {
+              "n": 3,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 3,
+              "format_failure": 0
+            },
+            "metrics_only": {
+              "n": 3,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 3,
+              "format_failure": 0
+            },
+            "all": {
+              "n": 6,
+              "correct": 0,
+              "abstained": 0,
+              "wrong": 6,
+              "format_failure": 0
+            }
+          }
+        },
+        "incident_by_level": {
+          "full": {
+            "n": 12,
+            "correct": 6,
+            "abstained": 0,
+            "wrong": 6,
+            "format_failure": 0
+          },
+          "metrics_only": {
+            "n": 12,
+            "correct": 6,
+            "abstained": 0,
+            "wrong": 6,
+            "format_failure": 0
+          }
+        },
+        "controls_breakdown": {
+          "n": 10,
+          "correct": 10,
+          "abstained": 0,
+          "wrong": 0,
+          "format_failure": 0
+        },
+        "accuracy_by_repeat": [
+          0.647059
+        ],
+        "scenarios_always_correct": 22,
+        "scenarios_sometimes_correct": 0,
+        "scenarios_never_correct": 12,
+        "mean_agreement": 1.0,
+        "live_calls": 0,
+        "cached_calls": 0,
+        "tokens_live_in": 0,
+        "tokens_live_out": 0,
+        "tokens_cached_in": 0,
+        "tokens_cached_out": 0,
+        "cost_live_usd": 0.0,
+        "cost_list_usd": 0.0,
+        "latency_live_s": 0.0,
+        "by_scenario": [
+          {
+            "scenario_id": "inc-06cbeb93",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "full",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-093611fd",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-0d1a10d1",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "metrics_only",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-0e3f417c",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-1a74ab0c",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "full",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-1b2aba82",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-2ffec12c",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-4e9dc9d9",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "metrics_only",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-53a1d4f4",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "metrics_only",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-55fec34c",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-5da7cec0",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-5efa57fe",
+            "fault_type": "red_herring",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-5ff1f209",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-619347da",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-628f9853",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-6d341d19",
+            "fault_type": "red_herring",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-7180de97",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "metrics_only",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-7f73a606",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-87f99f80",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-8adcd20f",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-917b3064",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "full",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-96405c28",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "full",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-9d5d3b4c",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-ad71f95c",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-bc8e4591",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "metrics_only",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-c0495c2f",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-d3af969c",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-da2f3831",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-e3f4d142",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-e72706ab",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-f220df1f",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "full",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-f8cf826e",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "metrics_only",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-fa21b40e",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-fc3e0c93",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "full",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 0,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          }
+        ]
+      }
+    },
+    "rules_only": {
+      "description": "decision list over L1 measurements: threshold, then documents per query < k, then mean top score change <= -0.22, then a gold document in no result list, else inconclusive",
+      "summary": {
+        "n_runs": 34,
+        "n_scenarios": 34,
+        "repeats": 1,
+        "correct": 34,
+        "abstained": 0,
+        "false_diagnosis": 0,
+        "format_failure": 0,
+        "false_alarm": 0,
+        "missed_incident": 0,
+        "misattributed": 0,
+        "top3_hits": 34,
+        "incident_runs": 24,
+        "incident_correct": 24,
+        "control_runs": 10,
+        "control_correct": 10,
+        "confounded_runs": 6,
+        "confounded_correct": 6,
+        "fault_runs": {
+          "embedding_mismatch": 6,
+          "harmless_change": 8,
+          "missing_document": 12,
+          "red_herring": 2,
+          "retrieval_depth": 6
+        },
+        "fault_correct": {
+          "embedding_mismatch": 6,
+          "harmless_change": 8,
+          "missing_document": 12,
+          "red_herring": 2,
+          "retrieval_depth": 6
+        },
+        "level_runs": {
+          "full": 17,
+          "metrics_only": 17
+        },
+        "level_correct": {
+          "full": 17,
+          "metrics_only": 17
+        },
+        "incident_attribution": {
+          "embedding_mismatch": {
+            "full": {
+              "n": 3,
+              "correct": 3,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            },
+            "metrics_only": {
+              "n": 3,
+              "correct": 3,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            },
+            "all": {
+              "n": 6,
+              "correct": 6,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            }
+          },
+          "missing_document": {
+            "full": {
+              "n": 6,
+              "correct": 6,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            },
+            "metrics_only": {
+              "n": 6,
+              "correct": 6,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            },
+            "all": {
+              "n": 12,
+              "correct": 12,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            }
+          },
+          "retrieval_depth": {
+            "full": {
+              "n": 3,
+              "correct": 3,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            },
+            "metrics_only": {
+              "n": 3,
+              "correct": 3,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            },
+            "all": {
+              "n": 6,
+              "correct": 6,
+              "abstained": 0,
+              "wrong": 0,
+              "format_failure": 0
+            }
+          }
+        },
+        "incident_by_level": {
+          "full": {
+            "n": 12,
+            "correct": 12,
+            "abstained": 0,
+            "wrong": 0,
+            "format_failure": 0
+          },
+          "metrics_only": {
+            "n": 12,
+            "correct": 12,
+            "abstained": 0,
+            "wrong": 0,
+            "format_failure": 0
+          }
+        },
+        "controls_breakdown": {
+          "n": 10,
+          "correct": 10,
+          "abstained": 0,
+          "wrong": 0,
+          "format_failure": 0
+        },
+        "accuracy_by_repeat": [
+          1.0
+        ],
+        "scenarios_always_correct": 34,
+        "scenarios_sometimes_correct": 0,
+        "scenarios_never_correct": 0,
+        "mean_agreement": 1.0,
+        "live_calls": 0,
+        "cached_calls": 0,
+        "tokens_live_in": 0,
+        "tokens_live_out": 0,
+        "tokens_cached_in": 0,
+        "tokens_cached_out": 0,
+        "cost_live_usd": 0.0,
+        "cost_list_usd": 0.0,
+        "latency_live_s": 0.0,
+        "by_scenario": [
+          {
+            "scenario_id": "inc-06cbeb93",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "full",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "retrieval_depth"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-093611fd",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-0d1a10d1",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "metrics_only",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "embedding_mismatch"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-0e3f417c",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-1a74ab0c",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "full",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "embedding_mismatch"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-1b2aba82",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-2ffec12c",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-4e9dc9d9",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "metrics_only",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "embedding_mismatch"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-53a1d4f4",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "metrics_only",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "embedding_mismatch"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-55fec34c",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-5da7cec0",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-5efa57fe",
+            "fault_type": "red_herring",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-5ff1f209",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-619347da",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-628f9853",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-6d341d19",
+            "fault_type": "red_herring",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-7180de97",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "metrics_only",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "retrieval_depth"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-7f73a606",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-87f99f80",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-8adcd20f",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-917b3064",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "full",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "embedding_mismatch"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-96405c28",
+            "fault_type": "embedding_mismatch",
+            "evidence_level": "full",
+            "truth": "embedding_mismatch",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "embedding_mismatch"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-9d5d3b4c",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-ad71f95c",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-bc8e4591",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "metrics_only",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "retrieval_depth"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-c0495c2f",
+            "fault_type": "harmless_change",
+            "evidence_level": "metrics_only",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-d3af969c",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-da2f3831",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-e3f4d142",
+            "fault_type": "missing_document",
+            "evidence_level": "full",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-e72706ab",
+            "fault_type": "harmless_change",
+            "evidence_level": "full",
+            "truth": "no_incident",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "no_incident"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-f220df1f",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "full",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "retrieval_depth"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-f8cf826e",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "metrics_only",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "retrieval_depth"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-fa21b40e",
+            "fault_type": "missing_document",
+            "evidence_level": "metrics_only",
+            "truth": "missing_document",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "missing_document"
+            ],
+            "agreement": 1.0
+          },
+          {
+            "scenario_id": "inc-fc3e0c93",
+            "fault_type": "retrieval_depth",
+            "evidence_level": "full",
+            "truth": "retrieval_depth",
+            "runs": 1,
+            "correct": 1,
+            "verdicts": [
+              "retrieval_depth"
+            ],
+            "agreement": 1.0
+          }
+        ]
+      }
+    }
+  }
+}

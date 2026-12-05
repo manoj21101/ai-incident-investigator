@@ -9,7 +9,7 @@ from pathlib import Path
 from benchmark import freeze
 
 from .baselines import run_baselines
-from .l0 import NAMESPACE, L0Investigator
+from .l0 import VERSIONS, L0Investigator
 from .llm.cache import CacheMode, DiskCache
 from .llm.client import LLMClient
 from .llm.env import load_env
@@ -23,6 +23,9 @@ KEY_VARS = {"gemini": "GEMINI_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run the L0 investigator on the benchmark")
     parser.add_argument("--scenarios", default="benchmark/scenarios")
+    parser.add_argument("--investigator", choices=VERSIONS, default="l0-v1",
+                        help="prompt version: l0-v1 (original), l0-v2 (prompt fix), "
+                             "l0-v2-l1 (prompt fix plus L1 measurements)")
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--max-live-calls", type=int, default=20,
                         help="hard cap on provider requests, including failed attempts")
@@ -66,7 +69,8 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     client = LLMClient(provider, DiskCache(args.cache), mode=mode, max_live_calls=args.max_live_calls)
-    investigator = L0Investigator(client, model, max_tokens=args.max_tokens)
+    investigator = L0Investigator(client, model, max_tokens=args.max_tokens,
+                                  version=args.investigator)
     total = len(scenarios) * args.repeats
     if args.split != "dev":
         print(f"NOTE: running the {args.split} split. Do not tune prompts on it, or it stops "
@@ -90,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
         return 3
 
     meta = RunMeta(investigator=investigator.name, provider=provider_name, model=model,
-                   namespace=NAMESPACE, repeats=args.repeats, split=args.split,
+                   namespace=investigator.namespace, repeats=args.repeats, split=args.split,
                    scenario_ids=[s.scenario_id for s in scenarios],
                    created_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                    **provenance)
@@ -104,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
     report = BenchmarkReport(meta=meta, summary=summarize(outcomes), outcomes=outcomes,
                              baselines=baselines)
     slug = re.sub(r"[^A-Za-z0-9._-]+", "-", model)
-    out = Path(args.out) if args.out else Path("runs") / f"{investigator.name}-{slug}-{NAMESPACE}-{args.split}-r{args.repeats}.json"
+    out = Path(args.out) if args.out else Path("runs") / f"{investigator.name}-{slug}-{investigator.namespace}-{args.split}-r{args.repeats}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(report.model_dump_json(indent=2), encoding="utf-8")
     print("\n" + format_report(report))

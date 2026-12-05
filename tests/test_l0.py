@@ -78,3 +78,46 @@ def test_l0_runs_are_cached_and_run_index_separates_samples(tmp_path):
     assert again.records[0].cached and len(provider.calls) == 1
     l0.investigate(evidence(), run_index=1)
     assert len(provider.calls) == 2
+
+
+# --- prompt versions (step 4) ---------------------------------------------------------------
+from investigator.l0 import VERSIONS, system_prompt_v2  # noqa: E402
+
+
+def metrics_only_evidence():
+    return build_scenario("retrieval_depth", tiny_world(), level="metrics_only").evidence
+
+
+def test_l0_v1_messages_are_unchanged_by_the_new_versions():
+    ev = metrics_only_evidence()
+    assert build_messages(ev) == build_messages(ev, "l0-v1")
+    assert build_messages(ev, "l0-v1")[0].content == system_prompt(True)
+
+
+def test_l0_v2_changes_only_the_withheld_note_and_the_hypothesis_rule():
+    v1, v2 = system_prompt(True), system_prompt_v2(True)
+    assert "Do not guess" in v1 and "Do not guess" not in v2
+    assert "never inconclusive" in v2 and "never inconclusive" not in v1
+    for label in ROOT_CAUSES:
+        assert label in v2
+    assert "COMPUTED MEASUREMENTS" not in v2 and "COMPUTED MEASUREMENTS" in system_prompt_v2(True, True)
+
+
+def test_only_the_l1_version_appends_measurements_after_the_evidence_fence():
+    ev = metrics_only_evidence()
+    plain = build_messages(ev, "l0-v2")[1].content
+    with_l1 = build_messages(ev, "l0-v2-l1")[1].content
+    assert "COMPUTED MEASUREMENTS" not in plain
+    assert with_l1.startswith(plain) and with_l1.index("COMPUTED MEASUREMENTS") > with_l1.index(FENCE_CLOSE)
+
+
+def test_each_version_has_its_own_cache_namespace(tmp_path):
+    provider = FakeProvider([GOOD] * 3)
+    client = LLMClient(provider, DiskCache(tmp_path))
+    for v in VERSIONS:
+        inv = L0Investigator(client, "m", version=v)
+        assert inv.namespace == v and inv.investigate(evidence()).diagnosis is not None
+    assert len(provider.calls) == 3  # no version reused another's recording
+    assert L0Investigator(client, "m").name == "l0"  # v1 keeps its report file names
+    with pytest.raises(ValueError):
+        L0Investigator(client, "m", version="l0-v9")
