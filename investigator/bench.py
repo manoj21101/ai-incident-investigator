@@ -6,6 +6,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .baselines import run_baselines
 from .l0 import NAMESPACE, L0Investigator
 from .llm.cache import CacheMode, DiskCache
 from .llm.client import LLMClient
@@ -78,7 +79,15 @@ def main(argv: list[str] | None = None) -> int:
                    namespace=NAMESPACE, repeats=args.repeats, split=args.split,
                    scenario_ids=[s.scenario_id for s in scenarios],
                    created_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
-    report = BenchmarkReport(meta=meta, summary=summarize(outcomes), outcomes=outcomes)
+    # baselines are fitted on dev labels only, even when this run is on test
+    try:
+        dev = load_scenarios(args.scenarios, split="dev")
+        baselines = run_baselines(scenarios, fit_on=dev)
+    except ValueError as e:
+        print(f"baselines skipped: {e}")
+        baselines = {}
+    report = BenchmarkReport(meta=meta, summary=summarize(outcomes), outcomes=outcomes,
+                             baselines=baselines)
     slug = re.sub(r"[^A-Za-z0-9._-]+", "-", model)
     out = Path(args.out) if args.out else Path("runs") / f"{investigator.name}-{slug}-{NAMESPACE}-{args.split}-r{args.repeats}.json"
     out.parent.mkdir(parents=True, exist_ok=True)

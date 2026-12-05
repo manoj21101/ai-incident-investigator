@@ -40,9 +40,12 @@ def test_full_run_writes_a_valid_report_then_replay_needs_no_key_or_provider(env
     assert bench.main(args(env)) == 0
     out = capsys.readouterr().out
     assert "correct 10/10" in out and "report written to" in out
+    assert "baseline:threshold_rule" in out and "incident attribution" in out
     report = BenchmarkReport.model_validate_json(open(env["out"]).read())
     assert report.meta.model == "test/model:free" and report.meta.created_at
     assert report.summary.live_calls == 10
+    assert set(report.baselines) == {"majority", "threshold_rule"}
+    assert report.baselines["majority"].summary.live_calls == 0
 
     monkeypatch.setattr(bench, "make_provider", real_make_provider)  # real factory, no API key set
     assert bench.main(args(env, "--mode", "replay")) == 0

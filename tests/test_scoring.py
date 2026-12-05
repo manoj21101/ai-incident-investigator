@@ -179,3 +179,33 @@ def test_a_long_report_lists_only_the_scenarios_with_misses():
     table = text.split("\n\n")[1]  # the block between the title line and the summary lines
     missed = next(o for o in outcomes if o.status != "correct")
     assert missed.scenario_id in table and "inc-pad" not in table
+
+
+def test_breakdown_buckets_are_exclusive_and_cover_every_incident_run():
+    outcomes = [
+        score_run(scenario("retrieval_depth"), result(diag("retrieval_depth")), 0),
+        score_run(scenario("retrieval_depth"), result(diag("inconclusive", ["missing_document"])), 0),
+        score_run(scenario("retrieval_depth"), result(diag("missing_document")), 0),
+        score_run(scenario("retrieval_depth"), result(None, error="bad json"), 0),
+        score_run(scenario("no_fault"), result(diag("no_incident")), 0),
+    ]
+    s = summarize(outcomes)
+    b = s.incident_attribution["retrieval_depth"]["all"]
+    assert (b.n, b.correct, b.abstained, b.wrong, b.format_failure) == (4, 1, 1, 1, 1)
+    assert "no_fault" not in s.incident_attribution  # controls are not attribution
+    assert s.controls_breakdown.n == 1 and s.controls_breakdown.correct == 1
+    assert s.incident_by_level["full"] == b
+    text = format_report(BenchmarkReport(
+        meta=RunMeta(investigator="l0", provider="p", model="m", namespace="n", repeats=1,
+                     scenario_ids=[]), summary=s, outcomes=outcomes))
+    assert "1/1/1/1ff of 4" in text and "versus no-LLM baselines" not in text
+
+
+def test_old_reports_without_breakdowns_still_load():
+    outcomes = [score_run(scenario("no_fault"), result(diag("no_incident")), 0)]
+    meta = RunMeta(investigator="l0", provider="p", model="m", namespace="n", repeats=1, scenario_ids=[])
+    raw = BenchmarkReport(meta=meta, summary=summarize(outcomes), outcomes=outcomes).model_dump()
+    for key in ("incident_attribution", "incident_by_level", "controls_breakdown"):
+        raw["summary"].pop(key)
+    raw.pop("baselines")
+    assert BenchmarkReport.model_validate(raw).baselines == {}

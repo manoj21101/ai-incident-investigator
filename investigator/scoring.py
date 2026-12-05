@@ -102,6 +102,21 @@ class ScenarioSummary(BaseModel):
     agreement: float     # share of repeats that gave the most common verdict
 
 
+class Breakdown(BaseModel):
+    """Every run lands in exactly one bucket, so n = correct + abstained + wrong + format_failure."""
+    n: int = 0
+    correct: int = 0
+    abstained: int = 0
+    wrong: int = 0  # a false diagnosis: a confident answer that is not the truth
+    format_failure: int = 0
+
+
+def breakdown(outcomes: list["RunOutcome"]) -> Breakdown:
+    c = Counter(o.status for o in outcomes)
+    return Breakdown(n=len(outcomes), correct=c["correct"], abstained=c["abstained"],
+                     wrong=c["false_diagnosis"], format_failure=c["format_failure"])
+
+
 class Summary(BaseModel):
     n_runs: int
     n_scenarios: int
@@ -124,6 +139,11 @@ class Summary(BaseModel):
     fault_correct: dict[str, int] = {}
     level_runs: dict[str, int] = {}
     level_correct: dict[str, int] = {}
+    # incidents only (controls excluded): can it name the right cause? keyed family -> level,
+    # with "all" for both levels together
+    incident_attribution: dict[str, dict[str, Breakdown]] = {}
+    incident_by_level: dict[str, Breakdown] = {}
+    controls_breakdown: Breakdown = Breakdown()
     accuracy_by_repeat: list[float]
     scenarios_always_correct: int
     scenarios_sometimes_correct: int
@@ -141,10 +161,16 @@ class Summary(BaseModel):
     by_scenario: list[ScenarioSummary]
 
 
+class BaselineSummary(BaseModel):
+    description: str
+    summary: Summary
+
+
 class BenchmarkReport(BaseModel):
     meta: RunMeta
     summary: Summary
     outcomes: list[RunOutcome]
+    baselines: dict[str, BaselineSummary] = {}  # no-LLM references on the same scenarios
 
 
 def summarize(outcomes: list[RunOutcome]) -> Summary:
@@ -177,6 +203,14 @@ def summarize(outcomes: list[RunOutcome]) -> Summary:
     control = [o for o in outcomes if o.truth == "no_incident"]
     confounded = [o for o in incident if o.confounder]
     correct_only = [o for o in outcomes if o.status == "correct"]
+    attribution: dict[str, dict[str, Breakdown]] = {}
+    for fam in sorted({o.fault_type for o in incident}):
+        fam_runs = [o for o in incident if o.fault_type == fam]
+        attribution[fam] = {lvl: breakdown([o for o in fam_runs if o.evidence_level == lvl])
+                            for lvl in sorted({o.evidence_level for o in fam_runs})}
+        attribution[fam]["all"] = breakdown(fam_runs)
+    by_level = {lvl: breakdown([o for o in incident if o.evidence_level == lvl])
+                for lvl in sorted({o.evidence_level for o in incident})}
     return Summary(
         n_runs=len(outcomes), n_scenarios=len(grouped), repeats=repeats,
         correct=status["correct"], abstained=status["abstained"],
@@ -191,6 +225,8 @@ def summarize(outcomes: list[RunOutcome]) -> Summary:
         fault_correct=dict(sorted(Counter(o.fault_type for o in correct_only).items())),
         level_runs=dict(sorted(Counter(o.evidence_level for o in outcomes).items())),
         level_correct=dict(sorted(Counter(o.evidence_level for o in correct_only).items())),
+        incident_attribution=attribution, incident_by_level=by_level,
+        controls_breakdown=breakdown(control),
         accuracy_by_repeat=by_repeat,
         scenarios_always_correct=sum(s.correct == s.runs for s in per_scenario),
         scenarios_sometimes_correct=sum(0 < s.correct < s.runs for s in per_scenario),
@@ -254,6 +290,9 @@ def format_report(report: BenchmarkReport) -> str:
         f"cost: live ${s.cost_live_usd:.6f}, list-price equivalent ${s.cost_list_usd:.6f} | "
         f"live latency total {s.latency_live_s:.1f}s",
     ]
+    lines += format_attribution(s)
+    if report.baselines:
+        lines += format_comparison(m.investigator, s, report.baselines)
     misses = [o for o in report.outcomes if o.status != "correct"]
     if misses:
         lines += ["", f"misses ({min(len(misses), MAX_MISSES_SHOWN)} of {len(misses)} shown):"]
@@ -270,3 +309,55 @@ def format_report(report: BenchmarkReport) -> str:
         "difference of one scenario as unresolved. Latency counts live calls only.",
     ]
     return "\n".join(lines)
+
+
+def _cab(b: Breakdown) -> str:
+    """correct/abstained/wrong (plus format failures only when there are any) of n."""
+    ff = f"/{b.format_failure}ff" if b.format_failure else ""
+    return f"{b.correct}/{b.abstained}/{b.wrong}{ff} of {b.n}"
+
+
+def format_attribution(s: Summary) -> list[str]:
+    if not s.incident_attribution:
+        return []
+    levels = list(s.incident_by_level)
+    cols = levels + ["all"]
+    lines = ["", "incident attribution, incidents only (correct/abstained/wrong of n):",
+             f"{'family':<20}" + "".join(f"{c:<18}" for c in cols)]
+    for fam, by in s.incident_attribution.items():
+        lines.append(f"{fam:<20}" + "".join(
+            f"{_cab(by[c]) if c in by else '-':<18}" for c in cols))
+    total = Breakdown(**{f: sum(getattr(b, f) for b in s.incident_by_level.values())
+                         for f in Breakdown.model_fields})
+    lines.append(f"{'all incidents':<20}" + "".join(
+        f"{_cab(s.incident_by_level[c]) if c != 'all' else _cab(total):<18}" for c in cols))
+    lines.append(f"{'controls':<20}{_cab(s.controls_breakdown)}")
+    return lines
+
+
+def format_comparison(name: str, s: Summary, baselines: dict[str, BaselineSummary]) -> list[str]:
+    rows = [(name, s)] + [(f"baseline:{k}", b.summary) for k, b in baselines.items()]
+    levels = list(s.level_runs)
+    frac = lambda a, b: f"{a}/{b}"
+    lines = ["", "versus no-LLM baselines on the same scenarios (fitted on dev labels only):"]
+    lines += [f"  baseline:{k} = {b.description}" for k, b in baselines.items()]
+    lines.append(f"{'investigator':<26}{'correct':<14}{'incidents':<11}{'controls':<10}"
+                 + "".join(f"{lvl:<14}" for lvl in levels))
+    for label, x in rows:
+        lines.append(
+            f"{label:<26}{frac(x.correct, x.n_runs) + f' {100 * x.correct / x.n_runs:.0f}%':<14}"
+            f"{frac(x.incident_correct, x.incident_runs):<11}{frac(x.control_correct, x.control_runs):<10}"
+            + "".join(f"{frac(x.level_correct.get(l, 0), x.level_runs.get(l, 0)):<14}" for l in levels))
+    fams = list(s.incident_attribution)
+    if fams:
+        lines.append("incident attribution by family and level (correct of n):")
+        lines.append(f"{'family/level':<34}" + "".join(f"{lab:<26}"[:26] for lab, _ in rows))
+        for fam in fams:
+            for lvl in [l for l in s.incident_attribution[fam] if l != "all"]:
+                cells = []
+                for _, x in rows:
+                    b = x.incident_attribution.get(fam, {}).get(lvl)
+                    cells.append(f"{frac(b.correct, b.n) if b else '-':<26}")
+                lines.append(f"{fam + '/' + lvl:<34}" + "".join(cells))
+    lines.append("If an LLM row does not beat the threshold_rule row, the LLM adds nothing there.")
+    return lines
