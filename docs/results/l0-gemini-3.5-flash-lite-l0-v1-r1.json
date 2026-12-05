@@ -1,0 +1,430 @@
+{
+  "meta": {
+    "investigator": "l0",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "namespace": "l0-v1",
+    "repeats": 1,
+    "scenario_ids": [
+      "inc-06cbeb93",
+      "inc-0d1a10d1",
+      "inc-1a74ab0c",
+      "inc-5efa57fe",
+      "inc-619347da",
+      "inc-6d341d19",
+      "inc-74cc7bb5",
+      "inc-a78428c1",
+      "inc-bc8e4591",
+      "inc-fa21b40e"
+    ],
+    "created_at": "2026-12-03T06:04:47+00:00"
+  },
+  "summary": {
+    "n_runs": 10,
+    "n_scenarios": 10,
+    "repeats": 1,
+    "correct": 8,
+    "abstained": 1,
+    "false_diagnosis": 1,
+    "format_failure": 0,
+    "false_alarm": 0,
+    "missed_incident": 0,
+    "misattributed": 1,
+    "top3_hits": 8,
+    "incident_runs": 6,
+    "incident_correct": 4,
+    "control_runs": 4,
+    "control_correct": 4,
+    "accuracy_by_repeat": [
+      0.8
+    ],
+    "scenarios_always_correct": 8,
+    "scenarios_sometimes_correct": 0,
+    "scenarios_never_correct": 2,
+    "mean_agreement": 1.0,
+    "level_runs": {
+      "full": 5,
+      "metrics_only": 5
+    },
+    "level_correct": {
+      "full": 5,
+      "metrics_only": 3
+    },
+    "live_calls": 5,
+    "cached_calls": 5,
+    "tokens_live_in": 4531,
+    "tokens_live_out": 631,
+    "tokens_cached_in": 5856,
+    "tokens_cached_out": 621,
+    "cost_live_usd": 0.0,
+    "cost_list_usd": 0.0,
+    "latency_live_s": 5.122,
+    "by_scenario": [
+      {
+        "scenario_id": "inc-06cbeb93",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "full",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "retrieval_depth"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-0d1a10d1",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "metrics_only",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "inconclusive"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-1a74ab0c",
+        "fault_type": "embedding_mismatch",
+        "evidence_level": "full",
+        "truth": "embedding_mismatch",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "embedding_mismatch"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-5efa57fe",
+        "fault_type": "red_herring",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-619347da",
+        "fault_type": "missing_document",
+        "evidence_level": "full",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-6d341d19",
+        "fault_type": "red_herring",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-74cc7bb5",
+        "fault_type": "no_fault",
+        "evidence_level": "metrics_only",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-a78428c1",
+        "fault_type": "no_fault",
+        "evidence_level": "full",
+        "truth": "no_incident",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "no_incident"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-bc8e4591",
+        "fault_type": "retrieval_depth",
+        "evidence_level": "metrics_only",
+        "truth": "retrieval_depth",
+        "runs": 1,
+        "correct": 0,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      },
+      {
+        "scenario_id": "inc-fa21b40e",
+        "fault_type": "missing_document",
+        "evidence_level": "metrics_only",
+        "truth": "missing_document",
+        "runs": 1,
+        "correct": 1,
+        "verdicts": [
+          "missing_document"
+        ],
+        "agreement": 1.0
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "scenario_id": "inc-06cbeb93",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "full",
+      "run_index": 0,
+      "verdict": "retrieval_depth",
+      "top3": [
+        "retrieval_depth"
+      ],
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 1151,
+      "tokens_cached_out": 121,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-0d1a10d1",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "metrics_only",
+      "run_index": 0,
+      "verdict": "inconclusive",
+      "top3": [
+        "inconclusive"
+      ],
+      "status": "abstained",
+      "false_kind": null,
+      "in_top3": false,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 936,
+      "tokens_live_out": 114,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 1.705,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-1a74ab0c",
+      "fault_type": "embedding_mismatch",
+      "truth": "embedding_mismatch",
+      "evidence_level": "full",
+      "run_index": 0,
+      "verdict": "embedding_mismatch",
+      "top3": [
+        "embedding_mismatch",
+        "inconclusive"
+      ],
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 1194,
+      "tokens_cached_out": 197,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-5efa57fe",
+      "fault_type": "red_herring",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 1057,
+      "tokens_cached_out": 89,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-619347da",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "full",
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document"
+      ],
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 1222,
+      "tokens_cached_out": 122,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-6d341d19",
+      "fault_type": "red_herring",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 792,
+      "tokens_live_out": 128,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.881,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-74cc7bb5",
+      "fault_type": "no_fault",
+      "truth": "no_incident",
+      "evidence_level": "metrics_only",
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 962,
+      "tokens_live_out": 102,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.861,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-a78428c1",
+      "fault_type": "no_fault",
+      "truth": "no_incident",
+      "evidence_level": "full",
+      "run_index": 0,
+      "verdict": "no_incident",
+      "top3": [
+        "no_incident"
+      ],
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 0,
+      "cached_calls": 1,
+      "tokens_live_in": 0,
+      "tokens_live_out": 0,
+      "tokens_cached_in": 1232,
+      "tokens_cached_out": 92,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.0,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-bc8e4591",
+      "fault_type": "retrieval_depth",
+      "truth": "retrieval_depth",
+      "evidence_level": "metrics_only",
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "stale_index"
+      ],
+      "status": "false_diagnosis",
+      "false_kind": "misattributed",
+      "in_top3": false,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 881,
+      "tokens_live_out": 110,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.8,
+      "error": null
+    },
+    {
+      "scenario_id": "inc-fa21b40e",
+      "fault_type": "missing_document",
+      "truth": "missing_document",
+      "evidence_level": "metrics_only",
+      "run_index": 0,
+      "verdict": "missing_document",
+      "top3": [
+        "missing_document",
+        "inconclusive"
+      ],
+      "status": "correct",
+      "false_kind": null,
+      "in_top3": true,
+      "live_calls": 1,
+      "cached_calls": 0,
+      "tokens_live_in": 960,
+      "tokens_live_out": 177,
+      "tokens_cached_in": 0,
+      "tokens_cached_out": 0,
+      "cost_live_usd": 0.0,
+      "cost_list_usd": 0.0,
+      "latency_live_s": 0.875,
+      "error": null
+    }
+  ]
+}
