@@ -209,3 +209,11 @@ def test_old_reports_without_breakdowns_still_load():
         raw["summary"].pop(key)
     raw.pop("baselines")
     assert BenchmarkReport.model_validate(raw).baselines == {}
+
+
+def test_report_shows_coverage_and_selective_accuracy():
+    outcomes = [score_run(scenario("retrieval_depth"), result(diag("retrieval_depth")), 0),
+                score_run(scenario("missing_document"), result(diag("inconclusive", ["retrieval_depth"])), 0)]
+    meta = RunMeta(investigator="l0", provider="p", model="m", namespace="n", repeats=1, scenario_ids=[])
+    text = format_report(BenchmarkReport(meta=meta, summary=summarize(outcomes), outcomes=outcomes))
+    assert "coverage 50.0%" in text and "selective accuracy 100.0%" in text

@@ -159,3 +159,31 @@ def test_network_failures_while_reading_become_provider_errors(monkeypatch, exc)
     monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: Resp())
     with pytest.raises(providers.ProviderError, match="network error"):
         providers.post_json("https://example.invalid", {}, {})
+
+
+def test_gemini_json_mode_sets_the_response_mime_type_only_when_asked():
+    from investigator.llm.providers import GeminiProvider
+    from investigator.llm.types import LLMRequest, Message
+    seen = []
+
+    def post(url, headers, payload):
+        seen.append(payload)
+        return {"candidates": [{"content": {"parts": [{"text": "{}"}]}}], "usageMetadata": {}}
+
+    req = LLMRequest(model="m", messages=[Message(role="user", content="hi")])
+    GeminiProvider("k", post=post).complete(req)
+    GeminiProvider("k", post=post, json_mode=True).complete(req)
+    assert "responseMimeType" not in seen[0]["generationConfig"]
+    assert seen[1]["generationConfig"]["responseMimeType"] == "application/json"
+
+
+def test_gemini_malformed_empty_reply_is_returned_for_repair_not_raised():
+    from investigator.llm.providers import GeminiProvider
+    from investigator.llm.types import LLMRequest, Message
+
+    def post(url, headers, payload):
+        return {"candidates": [{"finishReason": "MALFORMED_FUNCTION_CALL", "content": {"parts": []}}],
+                "usageMetadata": {"promptTokenCount": 7}}
+
+    r = GeminiProvider("k", post=post).complete(LLMRequest(model="m", messages=[Message(role="user", content="x")]))
+    assert r.text == "" and r.input_tokens == 7

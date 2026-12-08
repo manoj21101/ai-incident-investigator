@@ -276,6 +276,8 @@ def format_report(report: BenchmarkReport) -> str:
         f"false diagnoses {s.false_diagnosis} (false alarm {s.false_alarm}, missed incident "
         f"{s.missed_incident}, misattributed {s.misattributed}) | format failures {s.format_failure}",
         f"top-3 recall: {s.top3_hits}/{s.n_runs}",
+        f"coverage {pct(s.n_runs - s.abstained, s.n_runs)} (answered without abstaining) | "
+        f"selective accuracy {pct(s.correct, s.n_runs - s.abstained)} (correct among answered)",
         f"incidents: {s.incident_correct}/{s.incident_runs} correct | "
         f"controls: {s.control_correct}/{s.control_runs} correct",
         f"plain faults: {plain_incident_correct}/{plain_incidents} | "

@@ -25,7 +25,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--scenarios", default="benchmark/scenarios")
     parser.add_argument("--investigator", choices=VERSIONS, default="l0-v1",
                         help="prompt version: l0-v1 (original), l0-v2 (prompt fix), "
-                             "l0-v2-l1 (prompt fix plus L1 measurements)")
+                             "l0-v2-l1 (prompt fix plus L1 measurements), "
+                             "l0-v3 (l0-v2 plus an explicit abstention rule)")
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--max-live-calls", type=int, default=20,
                         help="hard cap on provider requests, including failed attempts")

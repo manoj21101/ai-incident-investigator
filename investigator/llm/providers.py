@@ -88,8 +88,14 @@ class GeminiProvider:
     name = "gemini"
 
     def __init__(self, api_key: str, post: PostFn = post_json,
-                 base_url: str = "https://generativelanguage.googleapis.com/v1beta"):
+                 base_url: str = "https://generativelanguage.googleapis.com/v1beta",
+                 json_mode: bool = False):
         self._key, self._post, self._base = api_key, post, base_url
+        # JSON mode asks the API for a JSON body. The agent needs it: its prompt describes tools,
+        # and without it Gemini sometimes tries a native function call and returns
+        # MALFORMED_FUNCTION_CALL with no text. It is a provider setting, not part of the
+        # request, so it does not change cache keys or invalidate existing recordings.
+        self.json_mode = json_mode
 
     def complete(self, request: LLMRequest) -> ProviderResponse:
         system = "\n\n".join(m.content for m in request.messages if m.role == "system")
@@ -102,6 +108,7 @@ class GeminiProvider:
             "generationConfig": {
                 "temperature": request.temperature,
                 "maxOutputTokens": request.max_tokens,
+                **({"responseMimeType": "application/json"} if self.json_mode else {}),
             },
         }
         if system:
@@ -113,6 +120,15 @@ class GeminiProvider:
             raise ProviderError(f"no candidates returned: {str(data.get('promptFeedback', data))[:200]}")
         parts = (candidates[0].get("content") or {}).get("parts") or []
         text = "".join(p.get("text", "") for p in parts)
+        finish = str(candidates[0].get("finishReason") or "")
+        if not text and finish.startswith("MALFORMED"):
+            # The model produced unusable output (e.g. a botched native function call). That is a
+            # model answer, not an outage: return it empty so the client's repair step asks for a
+            # valid reply, instead of aborting the whole run.
+            text = ""
+            return ProviderResponse(text=text, input_tokens=int((data.get("usageMetadata") or {})
+                                                                .get("promptTokenCount") or 1),
+                                    output_tokens=0)
         if not text:
             # thinking models can spend the whole token budget before answering
             raise ProviderError(f"empty reply (finishReason={candidates[0].get('finishReason')}); "

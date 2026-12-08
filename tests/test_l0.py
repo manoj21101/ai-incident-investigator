@@ -112,12 +112,21 @@ def test_only_the_l1_version_appends_measurements_after_the_evidence_fence():
 
 
 def test_each_version_has_its_own_cache_namespace(tmp_path):
-    provider = FakeProvider([GOOD] * 3)
+    provider = FakeProvider([GOOD] * len(VERSIONS))
     client = LLMClient(provider, DiskCache(tmp_path))
     for v in VERSIONS:
         inv = L0Investigator(client, "m", version=v)
         assert inv.namespace == v and inv.investigate(evidence()).diagnosis is not None
-    assert len(provider.calls) == 3  # no version reused another's recording
+    assert len(provider.calls) == len(VERSIONS)  # no version reused another's recording
     assert L0Investigator(client, "m").name == "l0"  # v1 keeps its report file names
     with pytest.raises(ValueError):
         L0Investigator(client, "m", version="l0-v9")
+
+
+def test_l0_v3_adds_only_the_abstention_rule_to_l0_v2():
+    ev = metrics_only_evidence()
+    v2 = build_messages(ev, "l0-v2")[0].content
+    v3 = build_messages(ev, "l0-v3")[0].content
+    assert "Abstain (verdict inconclusive)" in v3 and "Abstain (verdict inconclusive)" not in v2
+    assert v3.replace(next(ln for ln in v3.splitlines() if ln.startswith("- Abstain")) + "\n", "") == v2
+    assert build_messages(ev, "l0-v3")[1].content == build_messages(ev, "l0-v2")[1].content

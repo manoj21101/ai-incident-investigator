@@ -39,6 +39,9 @@ jobs:
               --mode replay --cache benchmark/recorded --pause 0 --out "runs/ci-$v.json"
           done
 
+      - name: Replay the agent task suite from recorded responses (no key, no calls)
+        run: uv run python -m agent.suite --cache agent/recorded --mode replay --out runs/agent/ci.json
+
       - name: Re-score the test run against the pre-registration
         run: |
           uv run python -m investigator.prereg --out runs/TEST_RESULTS.md

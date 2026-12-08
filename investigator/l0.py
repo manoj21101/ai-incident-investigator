@@ -9,7 +9,7 @@ from .render import FENCE_CLOSE, FENCE_OPEN, render_evidence
 
 NAMESPACE = "l0-v1"  # bump when the prompt changes so old recordings are not reused
 # Prompt versions. l0-v1 must stay byte-identical (its recordings are the dev results).
-VERSIONS = ("l0-v1", "l0-v2", "l0-v2-l1")
+VERSIONS = ("l0-v1", "l0-v2", "l0-v2-l1", "l0-v3")
 
 
 def system_prompt(withheld: bool = False) -> str:
@@ -39,7 +39,8 @@ def system_prompt(withheld: bool = False) -> str:
     ])
 
 
-def system_prompt_v2(withheld: bool = False, with_findings: bool = False) -> str:
+def system_prompt_v2(withheld: bool = False, with_findings: bool = False,
+                     abstain_rule: bool = False) -> str:
     """l0-v2 changes exactly two things versus l0-v1, both aimed at the dev misses:
     1. the withheld-fields note no longer says "do not guess", which may have caused the
        abstentions; it points the model at what IS shown instead;
@@ -58,6 +59,11 @@ def system_prompt_v2(withheld: bool = False, with_findings: bool = False) -> str
         "- Choose a root cause from this closed list:",
         labels,
         "- Use only the evidence. If it is insufficient to choose, answer inconclusive.",
+        *(["- Abstain (verdict inconclusive) when the evidence does not single out one cause: "
+           "when two causes would each produce what you see and nothing shown rules one out, or "
+           "when your best hypothesis has confidence below 0.6. A wrong cause is worse than an "
+           "abstention, because it sends the on-call engineer the wrong way."]
+          if abstain_rule else []),
         *(["- Some fields are withheld and shown as (not provided). That is expected. Diagnose "
            "from the metrics and the per-question results, which are still informative."]
           if withheld else []),
@@ -85,7 +91,8 @@ def build_messages(evidence: IncidentEvidence, version: str = "l0-v1") -> list[M
     if version == "l0-v1":
         system = system_prompt(withheld)
     else:
-        system = system_prompt_v2(withheld, with_findings=version == "l0-v2-l1")
+        system = system_prompt_v2(withheld, with_findings=version == "l0-v2-l1",
+                                  abstain_rule=version == "l0-v3")
     user = "Investigate this incident.\n\n" + render_evidence(evidence)
     if version == "l0-v2-l1":
         user += "\n\n" + render_findings(measure(evidence))
